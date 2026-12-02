@@ -5,33 +5,31 @@ import { AshvasLogo } from './AshvasLogo';
 
 /**
  * ============================================================================
- * THE PEARL THREAD — AUTO-ANIMATED VIBRANT LOADING INTRO
+ * THE PEARL THREAD — CHANDELIER GOLD & PEARL WHITE INTRO
  * Central settings object for quick customization of colors, copy, and timing.
  * ============================================================================
  */
 export const PEARL_THREAD_CONFIG = {
-  companyName: 'ASHVAS',
-  tagline: 'Every detail, strung together.',
   skipLabel: 'Skip',
-  sessionKey: 'ashvas_pearl_auto_intro_v2',
+  sessionKey: 'ashvas_pearl_gold_intro_v3',
 
   colors: {
-    midnightCenter: '#131C44',
-    midnightBg: '#0B1026',
-    midnightEdge: '#050814',
-    pearlIvory: '#FFFBF3',
-    champagneGold: '#E6BD63',
-    goldCore: '#FFF1C2',
-    roseLuster: 'rgba(255, 198, 214, 0.55)',
-    aquaLuster: 'rgba(176, 232, 245, 0.45)',
+    // Sunlit bridal white warming into champagne chandelier gold (zero dark blue!)
+    bgCenter: '#FFFDF9',
+    bgMid: '#F8F0DF',
+    bgEdge: '#E8D5AC',
+    threadDeep: '#8F6516',
+    threadGold: '#C59B38',
+    threadHighlight: '#F6E19E',
+    warmShadow: 'rgba(116, 82, 22, 0.24)',
+    sparkleGold: '#C59B38',
   },
 
   timings: {
-    autoStringDurationMs: 1450,  // Liquid gold thread sweeps & lights up every pearl automatically
-    archFormDurationMs: 780,     // Illuminated pearls curve into an elegant luminous arch
-    logoHoldDurationMs: 760,     // Minimal ASHVAS mark breathes inside the glowing arch
-    expandRevealDurationMs: 720, // Arch expands seamlessly beyond screen edges into homepage
-    // Total clean sequence: ~3.7 seconds, zero user effort required
+    autoStringDurationMs: 1450,  // Fine metallic gold filament sweeps & lights up every pearl
+    archFormDurationMs: 780,     // Pearl & gold strand curves into a chandelier arch
+    logoHoldDurationMs: 820,     // Chandelier-Gold ASHVAS EVENTS logo breathes inside
+    expandRevealDurationMs: 700, // Arch opens seamlessly into the White & Gold homepage
   },
 
   pearls: {
@@ -50,15 +48,16 @@ interface Pearl {
   baseY: number;
   driftPhase: number;
   radius: number;
+  isGoldBead: boolean;
   lit: boolean;
-  litLevel: number; // 0 -> 1 smooth glow illumination
+  litLevel: number;
   scale: number;
   bounceVel: number;
   startX: number;
   startY: number;
   archX: number;
   archY: number;
-  ribbonT: number; // position along automatic calligraphic sweep
+  ribbonT: number;
 }
 
 interface GlowPulse {
@@ -68,7 +67,7 @@ interface GlowPulse {
   alpha: number;
 }
 
-interface SparkleMote {
+interface StarGlint {
   x: number;
   y: number;
   vx: number;
@@ -83,9 +82,17 @@ interface PearlThreadIntroProps {
   onComplete: () => void;
 }
 
-/** Pre-renders dim (unlit) and vibrant illuminated pearl sprites for 60fps mobile performance. */
-function createPearlSprite(radius: number, dpr: number, lit: boolean): HTMLCanvasElement {
-  const pad = Math.ceil(radius * (lit ? 2.1 : 0.9));
+/**
+ * Pre-renders studio-lit Ivory Pearls & Chandelier-Gold Beads on warm silk.
+ * Uses subtle natural warm contact shadows + realistic specular luster (zero neon AI glow).
+ */
+function createBeadSprite(
+  radius: number,
+  dpr: number,
+  lit: boolean,
+  isGoldBead: boolean
+): HTMLCanvasElement {
+  const pad = Math.ceil(radius * (lit ? 1.8 : 0.9));
   const size = Math.ceil((radius + pad) * 2);
   const off = document.createElement('canvas');
   off.width = Math.max(2, Math.ceil(size * dpr));
@@ -97,36 +104,36 @@ function createPearlSprite(radius: number, dpr: number, lit: boolean): HTMLCanva
   const cx = size / 2;
   const cy = size / 2;
 
+  // 1. Soft sunlit golden aura when caught by the chandelier thread
   if (lit) {
-    // Vibrant radiant champagne-and-pearl halo when lit
-    const halo = c.createRadialGradient(cx, cy, radius * 0.4, cx, cy, radius * 2.8);
-    halo.addColorStop(0, 'rgba(255, 241, 194, 0.72)');
-    halo.addColorStop(0.38, 'rgba(230, 189, 99, 0.34)');
-    halo.addColorStop(0.72, 'rgba(255, 198, 214, 0.12)');
-    halo.addColorStop(1, 'rgba(11, 16, 38, 0)');
-    c.fillStyle = halo;
+    const aura = c.createRadialGradient(cx, cy, radius * 0.45, cx, cy, radius * 2.35);
+    aura.addColorStop(0, 'rgba(232, 198, 114, 0.52)');
+    aura.addColorStop(0.45, 'rgba(197, 155, 56, 0.22)');
+    aura.addColorStop(1, 'rgba(248, 240, 223, 0)');
+    c.fillStyle = aura;
     c.beginPath();
-    c.arc(cx, cy, radius * 2.8, 0, Math.PI * 2);
-    c.fill();
-  } else {
-    // Soft ambient depth shadow for unlit drifting pearl
-    const shadow = c.createRadialGradient(
-      cx + radius * 0.2,
-      cy + radius * 0.25,
-      radius * 0.1,
-      cx + radius * 0.2,
-      cy + radius * 0.25,
-      radius * 1.4
-    );
-    shadow.addColorStop(0, 'rgba(2, 4, 14, 0.5)');
-    shadow.addColorStop(1, 'rgba(2, 4, 14, 0)');
-    c.fillStyle = shadow;
-    c.beginPath();
-    c.arc(cx + radius * 0.2, cy + radius * 0.25, radius * 1.4, 0, Math.PI * 2);
+    c.arc(cx, cy, radius * 2.35, 0, Math.PI * 2);
     c.fill();
   }
 
-  // Pearl body
+  // 2. Natural warm silk drop shadow (grounds the bead like real jewelry photography)
+  const shadow = c.createRadialGradient(
+    cx + radius * 0.22,
+    cy + radius * 0.3,
+    radius * 0.1,
+    cx + radius * 0.22,
+    cy + radius * 0.3,
+    radius * 1.28
+  );
+  shadow.addColorStop(0, lit ? 'rgba(122, 86, 22, 0.34)' : 'rgba(122, 86, 22, 0.22)');
+  shadow.addColorStop(0.65, 'rgba(122, 86, 22, 0.08)');
+  shadow.addColorStop(1, 'rgba(122, 86, 22, 0)');
+  c.fillStyle = shadow;
+  c.beginPath();
+  c.arc(cx + radius * 0.22, cy + radius * 0.3, radius * 1.28, 0, Math.PI * 2);
+  c.fill();
+
+  // 3. Spherical bead body (Luminous Hyderabad Pearl or Burnished Chandelier Gold Bead)
   c.save();
   c.beginPath();
   c.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -140,82 +147,84 @@ function createPearlSprite(radius: number, dpr: number, lit: boolean): HTMLCanva
     cy,
     radius
   );
-  if (lit) {
-    body.addColorStop(0, '#FFFFFF');
-    body.addColorStop(0.28, '#FFFDF7');
-    body.addColorStop(0.62, '#F7EBCE');
-    body.addColorStop(0.88, '#D7B980');
-    body.addColorStop(1, '#9E7B42');
+
+  if (isGoldBead) {
+    // Burnished metallic chandelier gold bead
+    body.addColorStop(0, '#FFF9E2');
+    body.addColorStop(0.28, '#F2D583');
+    body.addColorStop(0.62, '#C89B35');
+    body.addColorStop(0.88, '#966C18');
+    body.addColorStop(1, '#6E4C0D');
   } else {
-    body.addColorStop(0, 'rgba(245, 239, 230, 0.72)');
-    body.addColorStop(0.55, 'rgba(196, 186, 174, 0.56)');
-    body.addColorStop(1, 'rgba(90, 96, 126, 0.5)');
+    // Realistic lustrous white-ivory pearl with warm champagne under-tone
+    body.addColorStop(0, '#FFFFFF');
+    body.addColorStop(0.32, '#FFFDF9');
+    body.addColorStop(0.66, lit ? '#F7ECCF' : '#EFE6D5');
+    body.addColorStop(0.9, lit ? '#D9BA74' : '#CFC2AA');
+    body.addColorStop(1, lit ? '#A9822D' : '#A69882');
   }
+
   c.fillStyle = body;
   c.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
-  if (lit) {
-    // Vibrant iridescent rose & aqua mother-of-pearl luster
-    const rose = c.createRadialGradient(
-      cx + radius * 0.32,
-      cy - radius * 0.16,
-      0,
-      cx + radius * 0.24,
-      cy - radius * 0.1,
-      radius * 0.9
-    );
-    rose.addColorStop(0, PEARL_THREAD_CONFIG.colors.roseLuster);
-    rose.addColorStop(1, 'rgba(255, 198, 214, 0)');
-    c.fillStyle = rose;
-    c.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+  // Subtle reflected champagne bounce on bottom-right edge
+  const bounce = c.createRadialGradient(
+    cx + radius * 0.4,
+    cy + radius * 0.42,
+    0,
+    cx + radius * 0.35,
+    cy + radius * 0.36,
+    radius * 0.65
+  );
+  bounce.addColorStop(0, 'rgba(255, 246, 214, 0.55)');
+  bounce.addColorStop(1, 'rgba(255, 246, 214, 0)');
+  c.fillStyle = bounce;
+  c.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
-    const aqua = c.createRadialGradient(
-      cx - radius * 0.26,
-      cy + radius * 0.36,
-      0,
-      cx - radius * 0.22,
-      cy + radius * 0.3,
-      radius * 0.8
-    );
-    aqua.addColorStop(0, PEARL_THREAD_CONFIG.colors.aquaLuster);
-    aqua.addColorStop(1, 'rgba(176, 232, 245, 0)');
-    c.fillStyle = aqua;
-    c.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
-  }
-
-  // Crisp studio specular highlight
+  // Crisp studio pinhole specular glint
   const spec = c.createRadialGradient(
     cx - radius * 0.34,
     cy - radius * 0.36,
     0,
     cx - radius * 0.34,
     cy - radius * 0.36,
-    radius * (lit ? 0.42 : 0.28)
+    radius * 0.36
   );
-  spec.addColorStop(0, lit ? 'rgba(255,255,255,1)' : 'rgba(255,255,255,0.65)');
-  spec.addColorStop(1, 'rgba(255,255,255,0)');
+  spec.addColorStop(0, 'rgba(255, 255, 255, 1)');
+  spec.addColorStop(0.5, 'rgba(255, 253, 246, 0.55)');
+  spec.addColorStop(1, 'rgba(255, 255, 255, 0)');
   c.fillStyle = spec;
   c.beginPath();
-  c.arc(cx - radius * 0.34, cy - radius * 0.36, radius * 0.42, 0, Math.PI * 2);
+  c.arc(cx - radius * 0.34, cy - radius * 0.36, radius * 0.36, 0, Math.PI * 2);
   c.fill();
 
   c.restore();
+
+  // Delicate fine gold bezel outline on illuminated pearls for crisp editorial clarity on ivory
+  c.strokeStyle = isGoldBead
+    ? 'rgba(138, 97, 20, 0.45)'
+    : lit
+      ? 'rgba(181, 136, 40, 0.5)'
+      : 'rgba(166, 146, 114, 0.35)';
+  c.lineWidth = 0.85;
+  c.beginPath();
+  c.arc(cx, cy, radius, 0, Math.PI * 2);
+  c.stroke();
+
   return off;
 }
 
-/** Graceful calligraphic S-curve for automatic threading sweep (t in [0, 1]). */
 function getRibbonPoint(t: number, width: number, height: number): { x: number; y: number } {
   const x = width * (0.14 + 0.72 * t);
   const y =
     height * 0.5 +
-    Math.sin(t * Math.PI * 2 - 0.35) * (height * 0.18) -
-    Math.sin(t * Math.PI) * (height * 0.05);
+    Math.sin(t * Math.PI * 2 - 0.35) * (height * 0.17) -
+    Math.sin(t * Math.PI) * (height * 0.04);
   return { x, y };
 }
 
-/** Symmetrical architectural arch coordinates for the final luminous formation. */
 function getArchPoint(t: number, width: number, height: number): { x: number; y: number } {
-  const archW = Math.min(width * 0.72, 420);
+  const archW = Math.min(width * 0.76, 480);
   const archH = Math.min(height * 0.58, 490);
   const cx = width * 0.5;
   const bottomY = height * 0.5 + archH * 0.46;
@@ -335,20 +344,23 @@ export function PearlThreadIntro({
     const pearlCount = isMobile
       ? PEARL_THREAD_CONFIG.pearls.mobileCount
       : PEARL_THREAD_CONFIG.pearls.desktopCount;
-    const baseRadius = isMobile ? 8.5 : 10.2;
+    const baseRadius = isMobile ? 8.2 : 9.8;
 
-    let dimSprite = createPearlSprite(baseRadius, dpr, false);
-    let litSprite = createPearlSprite(baseRadius * 1.06, dpr, true);
+    let pearlDim = createBeadSprite(baseRadius, dpr, false, false);
+    let pearlLit = createBeadSprite(baseRadius * 1.05, dpr, true, false);
+    let goldDim = createBeadSprite(baseRadius * 0.68, dpr, false, true);
+    let goldLit = createBeadSprite(baseRadius * 0.76, dpr, true, true);
 
-    // Position loose pearls organically near the calligraphic ribbon path so each snaps cleanly & lights up
+    // Alternating luminous white pearls with delicate chandelier-gold spacer beads (every 3rd bead)
     const pearls: Pearl[] = Array.from({ length: pearlCount }, (_, i) => {
       const t = pearlCount > 1 ? i / (pearlCount - 1) : 0.5;
       const ribbon = getRibbonPoint(t, width, height);
       const scatterAngle = (i * 2.39996) % (Math.PI * 2);
-      const scatterDist = (isMobile ? 28 : 48) + (i % 3) * 18;
+      const scatterDist = (isMobile ? 26 : 44) + (i % 3) * 16;
       const bx = ribbon.x + Math.cos(scatterAngle) * scatterDist;
       const by = ribbon.y + Math.sin(scatterAngle) * scatterDist;
       const arch = getArchPoint(t, width, height);
+      const isGoldBead = i % 3 === 1;
 
       return {
         id: i,
@@ -357,7 +369,8 @@ export function PearlThreadIntro({
         baseX: bx,
         baseY: by,
         driftPhase: Math.random() * Math.PI * 2,
-        radius: baseRadius,
+        radius: isGoldBead ? baseRadius * 0.72 : baseRadius,
+        isGoldBead,
         lit: false,
         litLevel: 0,
         scale: 1,
@@ -377,8 +390,11 @@ export function PearlThreadIntro({
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      dimSprite = createPearlSprite(baseRadius, dpr, false);
-      litSprite = createPearlSprite(baseRadius * 1.06, dpr, true);
+
+      pearlDim = createBeadSprite(baseRadius, dpr, false, false);
+      pearlLit = createBeadSprite(baseRadius * 1.05, dpr, true, false);
+      goldDim = createBeadSprite(baseRadius * 0.68, dpr, false, true);
+      goldLit = createBeadSprite(baseRadius * 0.76, dpr, true, true);
 
       pearls.forEach((p, idx) => {
         const t = pearlCount > 1 ? idx / (pearlCount - 1) : 0.5;
@@ -397,19 +413,37 @@ export function PearlThreadIntro({
     window.addEventListener('keydown', onKey);
 
     const pulses: GlowPulse[] = [];
-    const motes: SparkleMote[] = [];
+    const glints: StarGlint[] = [];
     let phaseStart = performance.now();
 
-    const drawGlowingThread = (pts: { x: number; y: number }[], alpha = 1) => {
+    const drawStar = (x: number, y: number, r: number, alpha: number) => {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = PEARL_THREAD_CONFIG.colors.sparkleGold;
+      ctx.beginPath();
+      ctx.moveTo(x, y - r * 2.4);
+      ctx.lineTo(x + r * 0.55, y - r * 0.55);
+      ctx.lineTo(x + r * 2.4, y);
+      ctx.lineTo(x + r * 0.55, y + r * 0.55);
+      ctx.lineTo(x, y + r * 2.4);
+      ctx.lineTo(x - r * 0.55, y + r * 0.55);
+      ctx.lineTo(x - r * 2.4, y);
+      ctx.lineTo(x - r * 0.55, y - r * 0.55);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    };
+
+    const drawChandelierThread = (pts: { x: number; y: number }[], alpha = 1) => {
       if (pts.length < 2) return;
       ctx.save();
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
-      // Outer warm radiant gold aura
-      ctx.strokeStyle = PEARL_THREAD_CONFIG.colors.champagneGold;
-      ctx.globalAlpha = alpha * 0.42;
-      ctx.lineWidth = 6;
+      // Soft warm champagne sheen behind the gold filament
+      ctx.strokeStyle = PEARL_THREAD_CONFIG.colors.threadHighlight;
+      ctx.globalAlpha = alpha * 0.55;
+      ctx.lineWidth = 4.5;
       ctx.beginPath();
       ctx.moveTo(pts[0].x, pts[0].y);
       for (let i = 1; i < pts.length - 1; i++) {
@@ -420,10 +454,14 @@ export function PearlThreadIntro({
       ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
       ctx.stroke();
 
-      // Luminous inner silk-gold filament
-      ctx.strokeStyle = PEARL_THREAD_CONFIG.colors.goldCore;
-      ctx.globalAlpha = alpha * 0.96;
-      ctx.lineWidth = 1.8;
+      // Crisp burnished metallic chandelier-gold wire
+      const grad = ctx.createLinearGradient(0, 0, width, height * 0.5);
+      grad.addColorStop(0, PEARL_THREAD_CONFIG.colors.threadDeep);
+      grad.addColorStop(0.5, PEARL_THREAD_CONFIG.colors.threadGold);
+      grad.addColorStop(1, PEARL_THREAD_CONFIG.colors.threadDeep);
+      ctx.strokeStyle = grad;
+      ctx.globalAlpha = alpha * 0.92;
+      ctx.lineWidth = 1.65;
       ctx.stroke();
       ctx.restore();
     };
@@ -431,19 +469,19 @@ export function PearlThreadIntro({
     const render = (now: number) => {
       if (phaseRef.current === 'done') return;
 
-      // Midnight velvet backdrop
+      // Radiant White & Champagne Chandelier-Gold Silk Backdrop
       ctx.clearRect(0, 0, width, height);
       const bg = ctx.createRadialGradient(
         width * 0.5,
-        height * 0.46,
-        Math.min(width, height) * 0.04,
+        height * 0.45,
+        Math.min(width, height) * 0.06,
         width * 0.5,
         height * 0.5,
         Math.max(width, height) * 0.78
       );
-      bg.addColorStop(0, PEARL_THREAD_CONFIG.colors.midnightCenter);
-      bg.addColorStop(0.56, PEARL_THREAD_CONFIG.colors.midnightBg);
-      bg.addColorStop(1, PEARL_THREAD_CONFIG.colors.midnightEdge);
+      bg.addColorStop(0, PEARL_THREAD_CONFIG.colors.bgCenter);
+      bg.addColorStop(0.56, PEARL_THREAD_CONFIG.colors.bgMid);
+      bg.addColorStop(1, PEARL_THREAD_CONFIG.colors.bgEdge);
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, width, height);
 
@@ -459,32 +497,30 @@ export function PearlThreadIntro({
         );
         const eased = easeInOutCubic(progress);
 
-        // Build glowing sweeping thread path up to current eased tip
         const steps = 42;
         for (let s = 0; s <= steps; s++) {
           const st = (s / steps) * eased;
           activeThreadPoints.push(getRibbonPoint(st, width, height));
         }
 
-        // Light up and glide each pearl onto the golden thread automatically as the sweep passes it
         for (const p of pearls) {
           if (!p.lit && eased >= p.ribbonT) {
             p.lit = true;
-            p.bounceVel = 0.24;
+            p.bounceVel = 0.22;
             const target = getRibbonPoint(p.ribbonT, width, height);
-            pulses.push({ x: target.x, y: target.y, radius: p.radius * 0.8, alpha: 0.95 });
+            pulses.push({ x: target.x, y: target.y, radius: p.radius * 0.9, alpha: 0.85 });
 
-            // Emit 4 delicate golden sparkle motes as the pearl lights up
-            for (let m = 0; m < 4; m++) {
+            // Crisp tiny chandelier starlight glints
+            for (let m = 0; m < 3; m++) {
               const ang = Math.random() * Math.PI * 2;
-              const spd = 0.6 + Math.random() * 1.4;
-              motes.push({
+              const spd = 0.5 + Math.random() * 1.1;
+              glints.push({
                 x: target.x,
                 y: target.y,
                 vx: Math.cos(ang) * spd,
-                vy: Math.sin(ang) * spd - 0.3,
-                alpha: 0.9,
-                size: 1.2 + Math.random() * 1.3,
+                vy: Math.sin(ang) * spd - 0.25,
+                alpha: 0.88,
+                size: 1.5 + Math.random() * 1.4,
               });
             }
           }
@@ -495,8 +531,8 @@ export function PearlThreadIntro({
             p.y += (target.y - p.y) * 0.22;
             p.litLevel = Math.min(1, p.litLevel + 0.14);
           } else {
-            p.x = p.baseX + Math.sin(now * 0.001 + p.driftPhase) * 6;
-            p.y = p.baseY + Math.cos(now * 0.0009 + p.driftPhase) * 6;
+            p.x = p.baseX + Math.sin(now * 0.001 + p.driftPhase) * 5;
+            p.y = p.baseY + Math.cos(now * 0.0009 + p.driftPhase) * 5;
           }
         }
 
@@ -550,7 +586,7 @@ export function PearlThreadIntro({
           elapsed / PEARL_THREAD_CONFIG.timings.expandRevealDurationMs
         );
         const eased = easeInOutCubic(t);
-        expandScale = 1 + eased * 1.95;
+        expandScale = 1 + eased * 1.9;
         expandAlpha = 1 - eased;
 
         if (t >= 1) {
@@ -559,7 +595,6 @@ export function PearlThreadIntro({
         }
       }
 
-      // Spring settle physics on pearls
       for (const p of pearls) {
         if (Math.abs(p.bounceVel) > 0.001 || Math.abs(p.scale - 1) > 0.001) {
           p.scale += p.bounceVel;
@@ -578,80 +613,67 @@ export function PearlThreadIntro({
         ctx.globalAlpha = expandAlpha;
       }
 
-      // Draw luminous gold silk strand
       if (phaseRef.current === 'stringing') {
-        drawGlowingThread(activeThreadPoints, 1);
-
-        // Luminous leading spark tip
+        drawChandelierThread(activeThreadPoints, 1);
         if (activeThreadPoints.length > 0) {
           const tip = activeThreadPoints[activeThreadPoints.length - 1];
-          const tipGlow = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 24);
-          tipGlow.addColorStop(0, 'rgba(255, 251, 234, 0.95)');
-          tipGlow.addColorStop(0.4, 'rgba(230, 189, 99, 0.5)');
-          tipGlow.addColorStop(1, 'rgba(230, 189, 99, 0)');
-          ctx.fillStyle = tipGlow;
-          ctx.beginPath();
-          ctx.arc(tip.x, tip.y, 24, 0, Math.PI * 2);
-          ctx.fill();
+          drawStar(tip.x, tip.y, 3.2, 0.9);
         }
       } else {
-        drawGlowingThread(pearls, 1);
+        drawChandelierThread(pearls, 1);
       }
 
-      // Draw pearls (dim -> vibrantly lit)
+      // Draw realistic ivory pearls & chandelier gold beads
       for (const p of pearls) {
+        const dimS = p.isGoldBead ? goldDim : pearlDim;
+        const litS = p.isGoldBead ? goldLit : pearlLit;
+
         if (p.litLevel < 0.98) {
-          const ds = (dimSprite.width / dpr) * p.scale;
+          const ds = (dimS.width / dpr) * p.scale;
           ctx.save();
           ctx.globalAlpha = (1 - p.litLevel) * expandAlpha;
-          ctx.drawImage(dimSprite, p.x - ds / 2, p.y - ds / 2, ds, ds);
+          ctx.drawImage(dimS, p.x - ds / 2, p.y - ds / 2, ds, ds);
           ctx.restore();
         }
         if (p.litLevel > 0.02) {
-          const ls = (litSprite.width / dpr) * p.scale;
+          const ls = (litS.width / dpr) * p.scale;
           ctx.save();
           ctx.globalAlpha = p.litLevel * expandAlpha;
-          ctx.drawImage(litSprite, p.x - ls / 2, p.y - ls / 2, ls, ls);
+          ctx.drawImage(litS, p.x - ls / 2, p.y - ls / 2, ls, ls);
           ctx.restore();
         }
       }
 
-      // Expanding golden ring pulses on pearl illumination
+      // Delicate expanding gold ring ripples
       for (let i = pulses.length - 1; i >= 0; i--) {
         const pl = pulses[i];
-        pl.radius += 1.45;
-        pl.alpha *= 0.9;
+        pl.radius += 1.35;
+        pl.alpha *= 0.89;
         if (pl.alpha < 0.02) {
           pulses.splice(i, 1);
           continue;
         }
         ctx.save();
         ctx.globalAlpha = pl.alpha * expandAlpha;
-        ctx.strokeStyle = PEARL_THREAD_CONFIG.colors.goldCore;
-        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = PEARL_THREAD_CONFIG.colors.threadGold;
+        ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(pl.x, pl.y, pl.radius, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       }
 
-      // Delicate golden sparkle motes
-      for (let i = motes.length - 1; i >= 0; i--) {
-        const m = motes[i];
-        m.x += m.vx;
-        m.y += m.vy;
-        m.alpha *= 0.94;
-        if (m.alpha < 0.02) {
-          motes.splice(i, 1);
+      // Crisp 4-point chandelier starlight glints
+      for (let i = glints.length - 1; i >= 0; i--) {
+        const g = glints[i];
+        g.x += g.vx;
+        g.y += g.vy;
+        g.alpha *= 0.92;
+        if (g.alpha < 0.03) {
+          glints.splice(i, 1);
           continue;
         }
-        ctx.save();
-        ctx.globalAlpha = m.alpha * expandAlpha;
-        ctx.fillStyle = PEARL_THREAD_CONFIG.colors.goldCore;
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, m.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        drawStar(g.x, g.y, g.size, g.alpha * expandAlpha);
       }
 
       ctx.restore();
@@ -680,20 +702,20 @@ export function PearlThreadIntro({
       className={`fixed inset-0 z-[100] overflow-hidden select-none transition-opacity duration-700 ease-out ${
         expandingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
-      style={{ backgroundColor: PEARL_THREAD_CONFIG.colors.midnightBg }}
+      style={{ backgroundColor: PEARL_THREAD_CONFIG.colors.bgMid }}
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
 
-      {/* Minimal Skip Button */}
+      {/* Minimal Skip Button in Burnished Gold */}
       <button
         type="button"
         onClick={() => finishIntro(true)}
-        className="absolute top-6 right-6 sm:top-8 sm:right-10 z-20 text-[11px] tracking-[0.2em] uppercase text-[#F5EFE6]/65 hover:text-[#E6BD63] transition-colors cursor-pointer"
+        className="absolute top-6 right-6 sm:top-8 sm:right-10 z-20 text-[11px] font-medium tracking-[0.2em] uppercase text-[#8C6820]/80 hover:text-[#171410] transition-colors cursor-pointer"
       >
         {PEARL_THREAD_CONFIG.skipLabel}
       </button>
 
-      {/* Bespoke Chandelier-Gold ASHVAS EVENTS Logo Inside the Illuminated Pearl Arch */}
+      {/* Bespoke Chandelier-Gold ASHVAS EVENTS Logo Inside the Pearl & Gold Arch */}
       <div
         className={`pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center transition-all duration-700 ease-out ${
           showLogo
@@ -703,7 +725,7 @@ export function PearlThreadIntro({
             : 'opacity-0 scale-95'
         }`}
       >
-        <AshvasLogo variant="full" tone="dark" size="md" />
+        <AshvasLogo variant="full" tone="light" size="md" />
       </div>
     </div>
   );
