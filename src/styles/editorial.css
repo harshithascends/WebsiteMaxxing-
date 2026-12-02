@@ -76,12 +76,12 @@ html.lenis body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* Masked line-by-line GSAP reveal */
+/* Masked line-by-line GSAP reveal (generous descender clearance for g/y/p) */
 .line-mask {
   display: block;
   overflow: hidden;
-  padding: 0.04em 0.06em 0.1em;
-  margin: -0.04em -0.06em -0.1em;
+  padding: 0.14em 0.08em 0.24em;
+  margin: -0.14em -0.08em -0.24em;
 }
 
 .line-inner {
