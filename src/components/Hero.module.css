@@ -1,44 +1,52 @@
 /* ==========================================================================
-   MINIMAL TYPOGRAPHIC HERO — ADAPTED FROM UPLOADED RECKLESS FONT REFERENCE
-   Pure studio tonal ground + monumental tight-tracked serif quote ONLY.
-   Zero random floating images. Zero coordinates. Generous negative space.
+   MINIMAL EDITORIAL HERO — SLOGAN BESIDE GRAND FLORAL CRESCENT STAGE
+   Reckless-inspired Playfair Display typography + clean arch-framed stage photo.
+   Zero extra floating images. Zero coordinates. Crisp 1px hairlines.
    ========================================================================== */
 
 .heroRoot {
   position: relative;
   min-height: 100svh;
-  padding: 68px var(--gutter) 44px;
+  padding: 68px var(--gutter) 28px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+  justify-content: space-between;
   overflow: hidden;
-  /* Whisper-soft studio paper-to-warm-stone tonal backdrop echoing the reference */
   background: radial-gradient(
-    ellipse 85% 75% at 50% 44%,
-    #F7F4ED 0%,
-    #EDE8DD 56%,
-    #DDD6C8 100%
+    ellipse 85% 75% at 30% 45%,
+    #F8F5EE 0%,
+    #EFEAE0 58%,
+    #E2DBCD 100%
   );
   color: var(--ink);
 }
 
-.quoteWrap {
+.heroGrid {
   position: relative;
   z-index: 10;
-  max-width: 1080px;
-  margin: auto 0;
-  padding: clamp(28px, 6vh, 72px) 0;
+  width: 100%;
+  max-width: var(--max);
+  margin: auto;
+  padding: clamp(24px, 4vh, 48px) 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(24px, 3.6vw, 56px);
+  row-gap: 28px;
+  align-items: center;
+}
+
+/* Left: Minimal Reckless-Style Typographic Slogan ONLY */
+.quoteWrap {
+  grid-column: 1 / 7;
+  text-align: left;
   will-change: transform;
 }
 
-/* Monumental Reckless-inspired typography: tight tracking, razor leading, mixed case + ALL CAPS + em-dash */
 .quoteDisplay {
   font-family: var(--font-display), Georgia, serif;
   font-weight: 400;
-  font-size: clamp(46px, 9.6vw, 134px);
-  line-height: 0.93;
+  font-size: clamp(46px, 6.7vw, 102px);
+  line-height: 0.94;
   letter-spacing: -0.042em;
   color: #0E0F14;
   margin: 0;
@@ -59,18 +67,47 @@
   color: var(--accent);
 }
 
-/* Quiet bottom bar: only ONE primary action + subtle replay */
+/* Right: Single Vibrant Arch-Framed Grand Floral Crescent & Chandelier Stage */
+.mediaWrap {
+  grid-column: 7 / 13;
+  justify-self: end;
+  width: min(100%, 560px);
+  position: relative;
+  will-change: transform;
+}
+
+.archFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.25;
+  border-radius: 320px 320px 6px 6px;
+  overflow: hidden;
+  border: 1px solid rgba(181, 142, 67, 0.38);
+  background-color: #DCD5C7;
+  box-shadow: 0 24px 64px rgba(11, 16, 38, 0.1);
+  will-change: clip-path, transform;
+}
+
+.stageImage {
+  object-fit: cover;
+  object-position: 50% 58%;
+  transform: scale(1.06);
+  will-change: transform;
+}
+
+/* Quiet Single-Line Bottom Bar */
 .heroBottom {
   position: relative;
   z-index: 10;
   width: 100%;
   max-width: var(--max);
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 20px;
+  padding-top: 18px;
   border-top: 1px solid var(--hairline);
 }
 
@@ -87,6 +124,7 @@
   text-transform: uppercase;
   transition: background-color 0.3s ease, color 0.3s ease;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .primaryAction:hover {
@@ -94,18 +132,50 @@
   color: #FFFDF8;
 }
 
-@media (max-width: 640px) {
-  .heroRoot {
-    padding-bottom: 28px;
+/* Responsive Tablet & Mobile */
+@media (max-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    padding: 20px 0 24px;
+    row-gap: 24px;
+  }
+
+  .quoteWrap {
+    grid-column: 1 / -1;
+    text-align: center;
   }
 
   .quoteDisplay {
-    font-size: clamp(42px, 13.5vw, 66px);
+    font-size: clamp(44px, 11vw, 76px);
+  }
+
+  .mediaWrap {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 420px);
+  }
+
+  .archFrame {
+    aspect-ratio: 4 / 3.4;
+    border-radius: 220px 220px 6px 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .heroRoot {
+    padding-bottom: 24px;
+  }
+
+  .quoteDisplay {
+    font-size: clamp(40px, 12.6vw, 58px);
     line-height: 0.96;
   }
 
+  .archFrame {
+    aspect-ratio: 4 / 3.1;
+  }
+
   .heroBottom {
-    justify-content: center;
-    text-align: center;
+    justify-content: space-between;
   }
 }
