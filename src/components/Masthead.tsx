@@ -5,128 +5,93 @@ import { Menu, X } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '@/data/ashvas';
 
 const LINKS = [
-  { label: 'Services', href: '#services' },
   { label: 'Work', href: '#work' },
-  { label: 'Lotus Planner', href: '#planner' },
+  { label: 'Services', href: '#services' },
+  { label: 'Planner', href: '#planner' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export function Masthead() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-[#F5EFE6] border-b border-[rgba(11,16,38,0.14)]">
-      <div className="mx-auto flex h-[74px] max-w-[1380px] items-center justify-between px-5 sm:px-9 lg:px-12">
-        {/* Left: Sharp Editorial Monogram */}
+    <header className="fixed inset-x-0 top-0 z-50 bg-[#F2EEE6]/92 backdrop-blur-[2px] border-b border-[rgba(14,15,20,0.08)]">
+      <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between px-5 sm:px-10">
+        {/* Ultra-Minimal Single-Stroke Arch & Pearl Mark + Wordmark */}
         <a
           href="#top"
-          aria-label="Ashvas Events — Home"
-          className="inline-flex items-center gap-3 text-[#0B1026] focus:outline-none"
+          aria-label="Ashvas Events"
+          className="inline-flex items-center gap-2.5 text-[#0E0F14] focus:outline-none"
         >
           <svg
-            width="28"
-            height="32"
-            viewBox="0 0 44 48"
+            width="18"
+            height="22"
+            viewBox="0 0 30 36"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >
             <path
-              d="M22 2.5L40.5 13.2V34.8L22 45.5L3.5 34.8V13.2L22 2.5Z"
-              stroke="#C9A45C"
-              strokeWidth="1.9"
+              d="M3 34V15C3 8.37258 8.37258 3 15 3C21.6274 3 27 8.37258 27 15V34"
+              stroke="#B58E43"
+              strokeWidth="2"
             />
-            <path
-              d="M22 14C23.8 18 23.8 22 22 25.8C20.2 22 20.2 18 22 14Z"
-              fill="#C9A45C"
-            />
-            <path
-              d="M22 25.2C24.8 22.4 28.4 20.8 31.4 21.4C29.6 24.4 26.4 26.2 22 25.2Z"
-              fill="#C9A45C"
-              fillOpacity="0.82"
-            />
-            <path
-              d="M22 25.2C19.2 22.4 15.6 20.8 12.6 21.4C14.4 24.4 17.6 26.2 22 25.2Z"
-              fill="#C9A45C"
-              fillOpacity="0.82"
-            />
+            <circle cx="15" cy="17" r="3.5" fill="#0E0F14" />
           </svg>
-          <span className="flex items-baseline gap-2.5">
-            <span className="font-editorial text-[24px] tracking-[0.12em] uppercase leading-none">
-              Ashvas
-            </span>
-            <span className="hidden sm:inline font-editorial-mono text-[10px] tracking-[0.2em] uppercase text-[#64697D]">
-              Hyderabad
-            </span>
+          <span className="font-editorial text-[20px] font-medium tracking-[0.12em] uppercase leading-none">
+            Ashvas
           </span>
         </a>
 
-        {/* Center: Editorial Print Metadata */}
-        <p className="hidden lg:block font-editorial-mono text-[10.5px] tracking-[0.22em] uppercase text-[#64697D]">
-          17.51° N · 78.51° E — Machabollaram Studio
-        </p>
-
-        {/* Right: Minimal Text Navigation + Hairline Action */}
+        {/* Minimal Quiet Desktop Navigation (Zero Coordinates, Zero Clutter) */}
         <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
           {LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="editorial-link font-grotesk text-[13px] font-medium tracking-[0.06em] uppercase text-[#0B1026]/85 hover:text-[#0B1026] transition-colors"
+              className="minimal-link text-[12.5px] font-normal tracking-[0.04em] text-[#0E0F14]/75 hover:text-[#0E0F14] transition-colors"
             >
               {item.label}
             </a>
           ))}
-
-          <a
-            href={buildWhatsAppUrl(
-              'Hello Ashvas Events! I would like to inquire about styling a ceremony in Hyderabad.'
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-[#0B1026] px-4 py-2 font-editorial-mono text-[11px] tracking-[0.16em] uppercase text-[#0B1026] hover:bg-[#0B1026] hover:text-[#F5EFE6] transition-colors"
-          >
-            Inquire ↗
-          </a>
         </nav>
 
-        {/* Mobile Menu Trigger */}
+        {/* Mobile Menu Toggle */}
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
-          className="md:hidden inline-flex h-10 w-10 items-center justify-center border border-[rgba(20,16,12,0.22)] text-[#14100C]"
+          className="md:hidden inline-flex h-9 w-9 items-center justify-center text-[#0E0F14]"
         >
-          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* Mobile Solid Paper Drawer */}
+      {/* Clean Mobile Drawer */}
       {open && (
-        <div className="md:hidden border-t border-[rgba(20,16,12,0.14)] bg-[#F5F0E6] px-6 py-6 space-y-5">
-          <div className="flex flex-col divide-y divide-[rgba(20,16,12,0.12)]">
+        <div className="md:hidden border-t border-[rgba(14,15,20,0.1)] bg-[#F2EEE6] px-6 py-6 space-y-5">
+          <div className="flex flex-col divide-y divide-[rgba(14,15,20,0.08)]">
             {LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="py-3.5 font-editorial text-3xl text-[#14100C]"
+                className="py-3 font-editorial text-2xl text-[#0E0F14]"
               >
                 {item.label}
               </a>
             ))}
           </div>
-          <div className="flex items-center justify-between pt-2 font-editorial-mono text-xs uppercase tracking-[0.14em]">
-            <a href={`tel:${BRAND.phoneRaw}`} className="text-[#6E655D]">
-              {BRAND.phoneDisplay}
-            </a>
+          <div className="flex items-center justify-between pt-2 text-xs text-[#6C6D74]">
+            <a href={`tel:${BRAND.phoneRaw}`}>{BRAND.phoneDisplay}</a>
             <a
               href={buildWhatsAppUrl(
-                'Hello Ashvas Events! I would like to inquire about styling a ceremony in Hyderabad.'
+                'Hello Ashvas Events! I would like to inquire about styling an upcoming ceremony in Hyderabad.'
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-[#14100C] bg-[#14100C] px-4 py-2 text-[#F5F0E6]"
+              className="text-[#0E0F14] font-medium underline underline-offset-4"
             >
               WhatsApp ↗
             </a>

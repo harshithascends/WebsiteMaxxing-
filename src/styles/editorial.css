@@ -1,36 +1,23 @@
 /* ==========================================================================
-   ASHVAS EVENTS — BESPOKE 2D EDITORIAL DESIGN SYSTEM
-   One Art Direction: Archival Ivory Paper + Espresso Ink + Burnished Temple Gold
-   Zero glassmorphism. Zero purple gradients. Crisp 1px print-magazine hairlines.
+   ASHVAS EVENTS — MINIMAL EDITORIAL DESIGN SYSTEM
+   Warm Studio Ivory-Stone + Midnight Ink + Champagne Gold
+   Typography inspired by Reckless Neue (Playfair Display tight-tracked + Inter)
    ========================================================================== */
 
 :root {
-  --paper: #F5EFE6;
-  --paper-deep: #EAE1D3;
-  --paper-bright: #FBF8F3;
-  --ink: #0B1026;
-  --ink-soft: #2E344D;
-  --muted: #64697D;
-  --accent: #A9823A;
-  --accent-bright: #C9A45C;
-  --accent-deep: #856322;
-  --curtain: #0B1026;
-  --hairline: rgba(11, 16, 38, 0.14);
-  --hairline-strong: rgba(11, 16, 38, 0.28);
-  --hairline-gold: rgba(201, 164, 92, 0.55);
-  --gutter: clamp(18px, 4vw, 56px);
-  --max: 1380px;
-}
-
-@keyframes pearlMilestoneIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  --paper: #F2EEE6;
+  --paper-stone: #DCD5C7;
+  --paper-bright: #F9F6F0;
+  --midnight: #0B1026;
+  --ink: #0E0F14;
+  --ink-soft: #3E4049;
+  --muted: #6C6D74;
+  --accent: #B58E43;
+  --accent-bright: #E5C272;
+  --hairline: rgba(14, 15, 20, 0.12);
+  --hairline-strong: rgba(14, 15, 20, 0.24);
+  --gutter: clamp(20px, 4.5vw, 64px);
+  --max: 1280px;
 }
 
 html {
@@ -48,12 +35,21 @@ body {
   margin: 0;
 }
 
+section[id],
+footer[id] {
+  scroll-margin-top: 72px;
+}
+
 ::selection {
-  background-color: rgba(181, 124, 31, 0.22);
+  background-color: rgba(201, 164, 92, 0.28);
   color: var(--ink);
 }
 
-/* Lenis smooth scroll baseline */
+dialog::backdrop {
+  background: rgba(8, 11, 24, 0.92);
+}
+
+/* Lenis smooth scroll */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -71,29 +67,21 @@ html.lenis body {
   overflow: clip;
 }
 
-/* Editorial typography helpers */
+/* Expressive serif display matching uploaded editorial reference */
 .font-editorial {
   font-family: var(--font-display), Georgia, serif;
 }
 
-.font-grotesk {
+.font-clean {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-.font-editorial-mono {
-  font-family: var(--font-mono), ui-monospace, monospace;
-}
-
-.font-telugu {
-  font-family: var(--font-telugu), Georgia, serif;
-}
-
-/* Split-line mask container for GPU-only yPercent reveals */
+/* Masked line-by-line GSAP reveal */
 .line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding: 0.04em 0.06em 0.1em;
+  margin: -0.04em -0.06em -0.1em;
 }
 
 .line-inner {
@@ -101,28 +89,15 @@ html.lenis body {
   will-change: transform, opacity;
 }
 
-/* Editorial hairline utilities */
-.rule-b {
-  border-bottom: 1px solid var(--hairline);
-}
-
-.rule-t {
-  border-top: 1px solid var(--hairline);
-}
-
-.rule-all {
-  border: 1px solid var(--hairline);
-}
-
-/* Subtle underlined link reveal */
-.editorial-link {
+/* Minimal hover underline */
+.minimal-link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
-.editorial-link::after {
+.minimal-link::after {
   content: "";
   position: absolute;
   left: 0;
@@ -132,17 +107,58 @@ html.lenis body {
   background-color: currentColor;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.editorial-link:hover::after,
-.editorial-link:focus-visible::after {
+.minimal-link:hover::after,
+.minimal-link:focus-visible::after {
   transform: scaleX(1);
+}
+
+/* Opening Lotus minimal drift */
+@keyframes lotus-drift {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lotus-turn {
+  transform-origin: 220px 220px;
+  animation: lotus-drift 140s linear infinite;
+}
+
+.lotus-petal {
+  transition: fill 0.55s ease, stroke 0.55s ease, opacity 0.55s ease;
+}
+
+/* Subtle tactile paper grain overlay (added cleanly via SVG filter, 0 layout impact) */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.032;
+  mix-blend-mode: multiply;
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .line-inner {
     transform: none !important;
     opacity: 1 !important;
+  }
+  .lotus-turn {
+    animation: none !important;
   }
 }
