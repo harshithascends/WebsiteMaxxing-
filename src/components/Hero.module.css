@@ -1,7 +1,7 @@
 /* ==========================================================================
-   MINIMAL EDITORIAL HERO — SLOGAN BESIDE GRAND FLORAL CRESCENT STAGE
-   Reckless-inspired Playfair Display typography + clean arch-framed stage photo.
-   Zero extra floating images. Zero coordinates. Crisp 1px hairlines.
+   WHITE & GOLD EDITORIAL HERO — WIDE FULL-FRAME STAGE BESIDE SLOGAN
+   No cone/arch crop: full rectangular Grand Floral Crescent & Chandelier Stage
+   in generous scale so every floral pillar and chandelier shines.
    ========================================================================== */
 
 .heroRoot {
@@ -12,11 +12,12 @@
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  /* Pure radiant bridal white with whisper-soft warm champagne glow */
   background: radial-gradient(
-    ellipse 85% 75% at 30% 45%,
-    #F8F5EE 0%,
-    #EFEAE0 58%,
-    #E2DBCD 100%
+    ellipse 80% 70% at 72% 46%,
+    #FFFDF8 0%,
+    #FFFFFF 54%,
+    #FAF6EC 100%
   );
   color: var(--ink);
 }
@@ -27,17 +28,17 @@
   width: 100%;
   max-width: var(--max);
   margin: auto;
-  padding: clamp(24px, 4vh, 48px) 0;
+  padding: clamp(20px, 3.6vh, 44px) 0;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(24px, 3.6vw, 56px);
-  row-gap: 28px;
+  column-gap: clamp(24px, 3.2vw, 48px);
+  row-gap: 24px;
   align-items: center;
 }
 
-/* Left: Minimal Reckless-Style Typographic Slogan ONLY */
+/* Left: Minimal Bold Reckless-Style Slogan */
 .quoteWrap {
-  grid-column: 1 / 7;
+  grid-column: 1 / 6;
   text-align: left;
   will-change: transform;
 }
@@ -45,57 +46,70 @@
 .quoteDisplay {
   font-family: var(--font-display), Georgia, serif;
   font-weight: 400;
-  font-size: clamp(46px, 6.7vw, 102px);
-  line-height: 0.94;
-  letter-spacing: -0.042em;
-  color: #0E0F14;
+  font-size: clamp(44px, 5.7vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #171410;
   margin: 0;
 }
 
 .capsLine {
   letter-spacing: -0.025em;
   font-weight: 400;
+  color: #96701D;
 }
 
 .dashMark {
   font-weight: 300;
   letter-spacing: -0.06em;
   margin-right: 0.02em;
+  color: #C59B38;
 }
 
 .accentDot {
-  color: var(--accent);
+  color: #C59B38;
 }
 
-/* Right: Single Vibrant Arch-Framed Grand Floral Crescent & Chandelier Stage */
+/* Right: BIG, WIDE, FULL-RECTANGULAR Grand Floral Crescent & Chandelier Stage */
 .mediaWrap {
-  grid-column: 7 / 13;
-  justify-self: end;
-  width: min(100%, 560px);
+  grid-column: 6 / 13;
+  width: 100%;
   position: relative;
   will-change: transform;
 }
 
-.archFrame {
+.stageFrame {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 4.25;
-  border-radius: 320px 320px 6px 6px;
+  aspect-ratio: 16 / 10.2;
   overflow: hidden;
-  border: 1px solid rgba(181, 142, 67, 0.38);
-  background-color: #DCD5C7;
-  box-shadow: 0 24px 64px rgba(11, 16, 38, 0.1);
-  will-change: clip-path, transform;
+  border-radius: 6px;
+  border: 1px solid rgba(197, 155, 56, 0.42);
+  background-color: #FAF7F0;
+  padding: 6px;
+  box-shadow:
+    0 24px 64px rgba(150, 112, 29, 0.12),
+    0 4px 18px rgba(23, 20, 16, 0.05);
+  will-change: transform, opacity;
+}
+
+.stageInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 3px;
 }
 
 .stageImage {
   object-fit: cover;
-  object-position: 50% 58%;
-  transform: scale(1.06);
+  /* Centered full wide view showing both left & right floral crescent pillars while cropping top-right camera */
+  object-position: 48% 58%;
+  transform: scale(1.04);
   will-change: transform;
 }
 
-/* Quiet Single-Line Bottom Bar */
+/* Clean White & Gold Bottom Bar */
 .heroBottom {
   position: relative;
   z-index: 10;
@@ -108,36 +122,37 @@
   justify-content: space-between;
   gap: 16px;
   padding-top: 18px;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid rgba(197, 155, 56, 0.28);
 }
 
 .primaryAction {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background-color: #0E0F14;
-  color: #F7F4ED;
-  padding: 13px 26px;
+  background-color: #C59B38;
+  color: #FFFFFF;
+  padding: 13px 28px;
   font-size: 12.5px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 8px 24px rgba(197, 155, 56, 0.28);
   cursor: pointer;
   white-space: nowrap;
 }
 
 .primaryAction:hover {
-  background-color: #B58E43;
-  color: #FFFDF8;
+  background-color: #96701D;
+  box-shadow: 0 10px 28px rgba(150, 112, 29, 0.34);
 }
 
-/* Responsive Tablet & Mobile */
+/* Tablet & Mobile */
 @media (max-width: 1024px) {
   .heroGrid {
     grid-template-columns: 1fr;
-    padding: 20px 0 24px;
-    row-gap: 24px;
+    padding: 16px 0 20px;
+    row-gap: 22px;
   }
 
   .quoteWrap {
@@ -146,36 +161,30 @@
   }
 
   .quoteDisplay {
-    font-size: clamp(44px, 11vw, 76px);
+    font-size: clamp(42px, 10.5vw, 72px);
   }
 
   .mediaWrap {
     grid-column: 1 / -1;
-    justify-self: center;
-    width: min(100%, 420px);
   }
 
-  .archFrame {
-    aspect-ratio: 4 / 3.4;
-    border-radius: 220px 220px 6px 6px;
+  .stageFrame {
+    aspect-ratio: 16 / 10;
+    padding: 4px;
   }
 }
 
 @media (max-width: 640px) {
   .heroRoot {
-    padding-bottom: 24px;
+    padding-bottom: 22px;
   }
 
   .quoteDisplay {
-    font-size: clamp(40px, 12.6vw, 58px);
+    font-size: clamp(38px, 12vw, 54px);
     line-height: 0.96;
   }
 
-  .archFrame {
-    aspect-ratio: 4 / 3.1;
-  }
-
-  .heroBottom {
-    justify-content: space-between;
+  .stageFrame {
+    aspect-ratio: 16 / 10.5;
   }
 }

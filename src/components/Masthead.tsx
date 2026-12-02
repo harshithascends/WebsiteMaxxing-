@@ -15,13 +15,13 @@ export function Masthead() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-[#F2EEE6]/92 backdrop-blur-[2px] border-b border-[rgba(14,15,20,0.08)]">
-      <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between px-5 sm:px-10">
-        {/* Ultra-Minimal Single-Stroke Arch & Pearl Mark + Wordmark */}
+    <header className="fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-[2px] border-b border-[rgba(197,155,56,0.22)]">
+      <div className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between px-5 sm:px-10">
+        {/* Ultra-Minimal Gold & White Mark + Wordmark */}
         <a
           href="#top"
           aria-label="Ashvas Events"
-          className="inline-flex items-center gap-2.5 text-[#0E0F14] focus:outline-none"
+          className="inline-flex items-center gap-2.5 text-[#171410] focus:outline-none"
         >
           <svg
             width="18"
@@ -33,23 +33,23 @@ export function Masthead() {
           >
             <path
               d="M3 34V15C3 8.37258 8.37258 3 15 3C21.6274 3 27 8.37258 27 15V34"
-              stroke="#B58E43"
+              stroke="#C59B38"
               strokeWidth="2"
             />
-            <circle cx="15" cy="17" r="3.5" fill="#0E0F14" />
+            <circle cx="15" cy="17" r="3.5" fill="#C59B38" />
           </svg>
-          <span className="font-editorial text-[20px] font-medium tracking-[0.12em] uppercase leading-none">
+          <span className="font-editorial text-[21px] font-medium tracking-[0.12em] uppercase leading-none text-[#171410]">
             Ashvas
           </span>
         </a>
 
-        {/* Minimal Quiet Desktop Navigation (Zero Coordinates, Zero Clutter) */}
+        {/* Minimal Desktop Navigation */}
         <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
           {LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="minimal-link text-[12.5px] font-normal tracking-[0.04em] text-[#0E0F14]/75 hover:text-[#0E0F14] transition-colors"
+              className="minimal-link text-[12.5px] font-normal tracking-[0.05em] text-[#433C33] hover:text-[#96701D] transition-colors"
             >
               {item.label}
             </a>
@@ -62,28 +62,28 @@ export function Masthead() {
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
-          className="md:hidden inline-flex h-9 w-9 items-center justify-center text-[#0E0F14]"
+          className="md:hidden inline-flex h-9 w-9 items-center justify-center text-[#171410]"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* Clean Mobile Drawer */}
+      {/* Crisp White & Gold Mobile Drawer */}
       {open && (
-        <div className="md:hidden border-t border-[rgba(14,15,20,0.1)] bg-[#F2EEE6] px-6 py-6 space-y-5">
-          <div className="flex flex-col divide-y divide-[rgba(14,15,20,0.08)]">
+        <div className="md:hidden border-t border-[rgba(197,155,56,0.22)] bg-white px-6 py-6 space-y-5">
+          <div className="flex flex-col divide-y divide-[rgba(197,155,56,0.16)]">
             {LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="py-3 font-editorial text-2xl text-[#0E0F14]"
+                className="py-3 font-editorial text-2xl text-[#171410] hover:text-[#96701D]"
               >
                 {item.label}
               </a>
             ))}
           </div>
-          <div className="flex items-center justify-between pt-2 text-xs text-[#6C6D74]">
+          <div className="flex items-center justify-between pt-2 text-xs text-[#766D60]">
             <a href={`tel:${BRAND.phoneRaw}`}>{BRAND.phoneDisplay}</a>
             <a
               href={buildWhatsAppUrl(
@@ -91,7 +91,7 @@ export function Masthead() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#0E0F14] font-medium underline underline-offset-4"
+              className="text-[#96701D] font-medium underline underline-offset-4"
             >
               WhatsApp ↗
             </a>

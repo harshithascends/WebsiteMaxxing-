@@ -1,23 +1,24 @@
 /* ==========================================================================
-   ASHVAS EVENTS — MINIMAL EDITORIAL DESIGN SYSTEM
-   Warm Studio Ivory-Stone + Midnight Ink + Champagne Gold
-   Typography inspired by Reckless Neue (Playfair Display tight-tracked + Inter)
+   ASHVAS EVENTS — PURE WHITE & GOLD EDITORIAL DESIGN SYSTEM
+   Crisp Bridal White + Warm Silk Ivory + Burnished Champagne Gold
+   Native OS cursor restored. Tight-tracked Playfair Display + Inter.
    ========================================================================== */
 
 :root {
-  --paper: #F2EEE6;
-  --paper-stone: #DCD5C7;
-  --paper-bright: #F9F6F0;
+  --paper: #FFFFFF;
+  --paper-silk: #FAF7F0;
+  --paper-gold-tint: #F7F1E3;
   --midnight: #0B1026;
-  --ink: #0E0F14;
-  --ink-soft: #3E4049;
-  --muted: #6C6D74;
-  --accent: #B58E43;
-  --accent-bright: #E5C272;
-  --hairline: rgba(14, 15, 20, 0.12);
-  --hairline-strong: rgba(14, 15, 20, 0.24);
+  --ink: #171410;
+  --ink-soft: #433C33;
+  --muted: #766D60;
+  --gold: #C59B38;
+  --gold-bright: #E2C16B;
+  --gold-deep: #96701D;
+  --hairline: rgba(197, 155, 56, 0.24);
+  --hairline-strong: rgba(197, 155, 56, 0.45);
   --gutter: clamp(20px, 4.5vw, 64px);
-  --max: 1280px;
+  --max: 1320px;
 }
 
 html {
@@ -41,12 +42,12 @@ footer[id] {
 }
 
 ::selection {
-  background-color: rgba(201, 164, 92, 0.28);
+  background-color: rgba(197, 155, 56, 0.22);
   color: var(--ink);
 }
 
 dialog::backdrop {
-  background: rgba(8, 11, 24, 0.92);
+  background: rgba(16, 13, 10, 0.92);
 }
 
 /* Lenis smooth scroll */
@@ -67,7 +68,6 @@ html.lenis body {
   overflow: clip;
 }
 
-/* Expressive serif display matching uploaded editorial reference */
 .font-editorial {
   font-family: var(--font-display), Georgia, serif;
 }
@@ -89,7 +89,7 @@ html.lenis body {
   will-change: transform, opacity;
 }
 
-/* Minimal hover underline */
+/* Minimal gold hover underline */
 .minimal-link {
   position: relative;
   display: inline-flex;
@@ -104,7 +104,7 @@ html.lenis body {
   right: 0;
   bottom: -3px;
   height: 1px;
-  background-color: currentColor;
+  background-color: var(--gold);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
@@ -115,7 +115,7 @@ html.lenis body {
   transform: scaleX(1);
 }
 
-/* Opening Lotus minimal drift */
+/* Opening Lotus subtle drift */
 @keyframes lotus-drift {
   from {
     transform: rotate(0deg);
@@ -134,17 +134,16 @@ html.lenis body {
   transition: fill 0.55s ease, stroke 0.55s ease, opacity 0.55s ease;
 }
 
-/* Subtle tactile paper grain overlay (added cleanly via SVG filter, 0 layout impact) */
+/* Subtle tactile paper grain overlay (no custom cursor) */
 .grain-overlay {
   position: fixed;
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.032;
+  opacity: 0.022;
   mix-blend-mode: multiply;
 }
 
-/* Hide scrollbars cleanly */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;

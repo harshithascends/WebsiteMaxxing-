@@ -19,12 +19,12 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const quoteWrapRef = useRef<HTMLDivElement | null>(null);
   const mediaWrapRef = useRef<HTMLDivElement | null>(null);
-  const archFrameRef = useRef<HTMLDivElement | null>(null);
+  const stageFrameRef = useRef<HTMLDivElement | null>(null);
   const stageImgRef = useRef<HTMLImageElement | null>(null);
   const lineRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
-  // Clean masked line-by-line + arch scale-in GSAP entrance after Pearl Thread reveals
+  // Clean masked line-by-line + wide stage scale-in GSAP entrance after Pearl Thread opens
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
@@ -36,11 +36,11 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
     if (!ready) {
       gsap.set(lines, { yPercent: 112, opacity: 0 });
       if (bottomRef.current) gsap.set(bottomRef.current, { y: 14, opacity: 0 });
-      if (archFrameRef.current) {
-        gsap.set(archFrameRef.current, { opacity: 0, y: 20 });
+      if (stageFrameRef.current) {
+        gsap.set(stageFrameRef.current, { opacity: 0, y: 18 });
       }
       if (stageImgRef.current) {
-        gsap.set(stageImgRef.current, { scale: 1.15 });
+        gsap.set(stageImgRef.current, { scale: 1.12 });
       }
       return;
     }
@@ -58,13 +58,13 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
       0.05
     );
 
-    if (archFrameRef.current) {
+    if (stageFrameRef.current) {
       tl.to(
-        archFrameRef.current,
+        stageFrameRef.current,
         {
           opacity: 1,
           y: 0,
-          duration: 1.0,
+          duration: 0.95,
           ease: 'power3.out',
         },
         0.12
@@ -75,8 +75,8 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
       tl.to(
         stageImgRef.current,
         {
-          scale: 1.06,
-          duration: 1.25,
+          scale: 1.04,
+          duration: 1.2,
           ease: 'power3.out',
         },
         0.12
@@ -84,7 +84,7 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
     }
 
     if (bottomRef.current) {
-      tl.to(bottomRef.current, { y: 0, opacity: 1, duration: 0.7 }, 0.35);
+      tl.to(bottomRef.current, { y: 0, opacity: 1, duration: 0.7 }, 0.34);
     }
 
     return () => {
@@ -92,17 +92,17 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
     };
   }, [ready]);
 
-  // Subtle GPU-only cursor response & ScrollTrigger parallax
+  // Subtle GPU-only cursor response & ScrollTrigger parallax on the big decoration showcase
   useEffect(() => {
     const section = sectionRef.current;
     const mediaWrap = mediaWrapRef.current;
-    const quoteWrap = quoteWrapRef.current;
-    if (!section || !mediaWrap || !quoteWrap) return;
+    const stageImg = stageImgRef.current;
+    if (!section || !mediaWrap || !stageImg) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
       gsap.to(mediaWrap, {
-        y: -44,
+        y: -36,
         ease: 'none',
         scrollTrigger: {
           trigger: section,
@@ -113,22 +113,19 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
       });
     }, section);
 
-    const mediaX = gsap.quickTo(mediaWrap, 'x', { duration: 0.75, ease: 'power3.out' });
-    const mediaY = gsap.quickTo(mediaWrap, 'y', { duration: 0.75, ease: 'power3.out' });
-    const quoteX = gsap.quickTo(quoteWrap, 'x', { duration: 0.85, ease: 'power3.out' });
+    const imgX = gsap.quickTo(stageImg, 'x', { duration: 0.7, ease: 'power3.out' });
+    const imgY = gsap.quickTo(stageImg, 'y', { duration: 0.7, ease: 'power3.out' });
 
     const onMove = (e: PointerEvent) => {
       if (window.innerWidth < 1024) return;
       const nx = e.clientX / window.innerWidth - 0.5;
       const ny = e.clientY / window.innerHeight - 0.5;
-      mediaX(nx * 14);
-      mediaY(ny * 8);
-      quoteX(nx * -8);
+      imgX(nx * -16);
+      imgY(ny * -10);
     };
     const onLeave = () => {
-      mediaX(0);
-      mediaY(0);
-      quoteX(0);
+      imgX(0);
+      imgY(0);
     };
 
     section.addEventListener('pointermove', onMove, { passive: true });
@@ -144,7 +141,7 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
   return (
     <section id="top" ref={sectionRef} className={styles.heroRoot}>
       <div className={styles.heroGrid}>
-        {/* Left: Minimal Monumental Slogan */}
+        {/* Left: Minimal Monumental Slogan in White & Gold */}
         <div ref={quoteWrapRef} className={styles.quoteWrap}>
           <h1 className={styles.quoteDisplay}>
             <span className="line-mask">
@@ -190,23 +187,25 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
           </h1>
         </div>
 
-        {/* Right: Single Vibrant Grand Floral Crescent & Chandelier Stage */}
+        {/* Right: Big, Wide, Uncropped Grand Floral Crescent & Chandelier Stage */}
         <div ref={mediaWrapRef} className={styles.mediaWrap}>
-          <div ref={archFrameRef} className={styles.archFrame}>
-            <Image
-              ref={stageImgRef}
-              src="/images/client/grand-crescent-chandelier-stage.jpg"
-              alt="Grand Floral Crescent and Chandelier Stage styled by Ashvas Events in Hyderabad"
-              fill
-              priority
-              sizes="(max-width: 1024px) 90vw, 45vw"
-              className={styles.stageImage}
-            />
+          <div ref={stageFrameRef} className={styles.stageFrame}>
+            <div className={styles.stageInner}>
+              <Image
+                ref={stageImgRef}
+                src="/images/client/grand-crescent-chandelier-stage.jpg"
+                alt="Grand Floral Crescent and Chandelier Stage styled by Ashvas Events in Hyderabad"
+                fill
+                priority
+                sizes="(max-width: 1024px) 95vw, 56vw"
+                className={styles.stageImage}
+              />
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Quiet Single-Line Bottom Strip */}
+      {/* Quiet Single-Line Bottom Bar */}
       <div ref={bottomRef} className={styles.heroBottom}>
         <MagneticButton href="#planner" className={styles.primaryAction}>
           <span>Plan My Event</span>
@@ -216,7 +215,7 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
         <button
           type="button"
           onClick={onReplayIntro}
-          className="minimal-link text-[12px] tracking-[0.06em] uppercase text-[#6C6D74] hover:text-[#0E0F14] transition-colors cursor-pointer"
+          className="minimal-link text-[12px] tracking-[0.06em] uppercase text-[#766D60] hover:text-[#96701D] transition-colors cursor-pointer"
         >
           <RotateCcw className="h-3 w-3" aria-hidden="true" />
           Replay Intro
