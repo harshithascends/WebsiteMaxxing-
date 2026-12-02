@@ -5,21 +5,32 @@
    ========================================================================== */
 
 :root {
-  --paper: #F5F0E6;
-  --paper-deep: #EBE3D5;
-  --paper-bright: #FBF8F2;
-  --ink: #14100C;
-  --ink-soft: #3B332C;
-  --muted: #6E655D;
-  --accent: #B57C1F;
-  --accent-bright: #EAB95A;
-  --accent-deep: #855710;
-  --curtain: #110D0A;
-  --hairline: rgba(20, 16, 12, 0.14);
-  --hairline-strong: rgba(20, 16, 12, 0.28);
-  --hairline-gold: rgba(181, 124, 31, 0.42);
+  --paper: #F5EFE6;
+  --paper-deep: #EAE1D3;
+  --paper-bright: #FBF8F3;
+  --ink: #0B1026;
+  --ink-soft: #2E344D;
+  --muted: #64697D;
+  --accent: #A9823A;
+  --accent-bright: #C9A45C;
+  --accent-deep: #856322;
+  --curtain: #0B1026;
+  --hairline: rgba(11, 16, 38, 0.14);
+  --hairline-strong: rgba(11, 16, 38, 0.28);
+  --hairline-gold: rgba(201, 164, 92, 0.55);
   --gutter: clamp(18px, 4vw, 56px);
   --max: 1380px;
+}
+
+@keyframes pearlMilestoneIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 html {

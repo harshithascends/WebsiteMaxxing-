@@ -14,13 +14,13 @@ export function Masthead() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-[#F5F0E6] border-b border-[rgba(20,16,12,0.14)]">
+    <header className="fixed inset-x-0 top-0 z-50 bg-[#F5EFE6] border-b border-[rgba(11,16,38,0.14)]">
       <div className="mx-auto flex h-[74px] max-w-[1380px] items-center justify-between px-5 sm:px-9 lg:px-12">
         {/* Left: Sharp Editorial Monogram */}
         <a
           href="#top"
           aria-label="Ashvas Events — Home"
-          className="inline-flex items-center gap-3 text-[#14100C] focus:outline-none"
+          className="inline-flex items-center gap-3 text-[#0B1026] focus:outline-none"
         >
           <svg
             width="28"
@@ -32,21 +32,21 @@ export function Masthead() {
           >
             <path
               d="M22 2.5L40.5 13.2V34.8L22 45.5L3.5 34.8V13.2L22 2.5Z"
-              stroke="#B57C1F"
+              stroke="#C9A45C"
               strokeWidth="1.9"
             />
             <path
               d="M22 14C23.8 18 23.8 22 22 25.8C20.2 22 20.2 18 22 14Z"
-              fill="#B57C1F"
+              fill="#C9A45C"
             />
             <path
               d="M22 25.2C24.8 22.4 28.4 20.8 31.4 21.4C29.6 24.4 26.4 26.2 22 25.2Z"
-              fill="#B57C1F"
+              fill="#C9A45C"
               fillOpacity="0.82"
             />
             <path
               d="M22 25.2C19.2 22.4 15.6 20.8 12.6 21.4C14.4 24.4 17.6 26.2 22 25.2Z"
-              fill="#B57C1F"
+              fill="#C9A45C"
               fillOpacity="0.82"
             />
           </svg>
@@ -54,14 +54,14 @@ export function Masthead() {
             <span className="font-editorial text-[24px] tracking-[0.12em] uppercase leading-none">
               Ashvas
             </span>
-            <span className="hidden sm:inline font-editorial-mono text-[10px] tracking-[0.2em] uppercase text-[#6E655D]">
+            <span className="hidden sm:inline font-editorial-mono text-[10px] tracking-[0.2em] uppercase text-[#64697D]">
               Hyderabad
             </span>
           </span>
         </a>
 
         {/* Center: Editorial Print Metadata */}
-        <p className="hidden lg:block font-editorial-mono text-[10.5px] tracking-[0.22em] uppercase text-[#6E655D]">
+        <p className="hidden lg:block font-editorial-mono text-[10.5px] tracking-[0.22em] uppercase text-[#64697D]">
           17.51° N · 78.51° E — Machabollaram Studio
         </p>
 
@@ -71,7 +71,7 @@ export function Masthead() {
             <a
               key={item.href}
               href={item.href}
-              className="editorial-link font-grotesk text-[13px] font-medium tracking-[0.06em] uppercase text-[#14100C]/85 hover:text-[#14100C] transition-colors"
+              className="editorial-link font-grotesk text-[13px] font-medium tracking-[0.06em] uppercase text-[#0B1026]/85 hover:text-[#0B1026] transition-colors"
             >
               {item.label}
             </a>
@@ -83,7 +83,7 @@ export function Masthead() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-[#14100C] px-4 py-2 font-editorial-mono text-[11px] tracking-[0.16em] uppercase text-[#14100C] hover:bg-[#14100C] hover:text-[#F5F0E6] transition-colors"
+            className="inline-flex items-center gap-2 border border-[#0B1026] px-4 py-2 font-editorial-mono text-[11px] tracking-[0.16em] uppercase text-[#0B1026] hover:bg-[#0B1026] hover:text-[#F5EFE6] transition-colors"
           >
             Inquire ↗
           </a>

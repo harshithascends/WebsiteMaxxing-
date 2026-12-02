@@ -6,7 +6,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, RotateCcw } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '@/data/ashvas';
-import { FirecrackerCanvas, type FirecrackerCanvasHandle } from './FirecrackerCanvas';
 import { MagneticButton } from './MagneticButton';
 import styles from './Hero.module.css';
 
@@ -19,7 +18,6 @@ interface HeroProps {
 
 export function Hero({ ready, onReplayIntro }: HeroProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const skyRef = useRef<FirecrackerCanvasHandle | null>(null);
   const archWrapperRef = useRef<HTMLDivElement | null>(null);
   const archMaskRef = useRef<HTMLDivElement | null>(null);
   const archImageRef = useRef<HTMLImageElement | null>(null);
@@ -211,35 +209,19 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
     };
   }, []);
 
-  const handleSkyClick = (e: React.MouseEvent<HTMLElement>) => {
-    const target = e.target as HTMLElement;
-    if (target.closest('a, button')) return;
-    skyRef.current?.burstAt(e.clientX, e.clientY);
-  };
-
   return (
-    <section
-      id="top"
-      ref={sectionRef}
-      onClick={handleSkyClick}
-      className={styles.heroRoot}
-    >
-      {/* Persistent Subtle 2D Firecracker Sky Behind the Editorial Spread */}
-      <div className={styles.skyLayer}>
-        <FirecrackerCanvas ref={skyRef} mode="hero" active={ready} />
-      </div>
-
+    <section id="top" ref={sectionRef} className={styles.heroRoot}>
       {/* Main Asymmetric 12-Column Print-Editorial Spread */}
       <div className={styles.stageGrid}>
-        {/* Top-Left: Monumental Split-Line Editorial Headline (Overlaps Arch Edge) */}
+        {/* Top-Left: Monumental Split-Line Editorial Headline */}
         <div className={styles.titleBlock}>
           <div ref={eyebrowRef} className={styles.eyebrow}>
-            <span className="font-telugu text-[18px] leading-none text-[#B57C1F]">
+            <span className="font-telugu text-[18px] leading-none text-[#A9823A]">
               అశ్వస్
             </span>
             <span className={styles.eyebrowRule} aria-hidden="true" />
-            <span className="font-editorial-mono text-[10.5px] tracking-[0.22em] uppercase text-[#6E655D]">
-              No. 01 — Fresh Floral &amp; Cradle Studio
+            <span className="font-editorial-mono text-[10.5px] tracking-[0.22em] uppercase text-[#64697D]">
+              Hyderabad · City of Pearls
             </span>
           </div>
 
@@ -261,7 +243,7 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
                 }}
                 className={`line-inner ${styles.headlineIndent}`}
               >
-                Made
+                Strung
               </span>
             </span>
             <span className="line-mask">
@@ -271,7 +253,7 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
                 }}
                 className={`line-inner ${styles.headlineOverlap}`}
               >
-                Extraordinary<span className="text-[#B57C1F]">.</span>
+                Together<span className="text-[#C9A45C]">.</span>
               </span>
             </span>
           </h1>
@@ -280,7 +262,7 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
         {/* Right Off-Grid Centerpiece: Arch-Clipped Real Stage + Floating Silver Cradle Inset */}
         <div className={styles.visualColumn}>
           <div ref={archWrapperRef} className={styles.archWrapper}>
-            {/* Offset 1px Brass Arch Frame (Counter-Parallax) */}
+            {/* Offset 1px Champagne-Gold Arch Frame (Counter-Parallax) */}
             <div
               ref={brassOutlineRef}
               aria-hidden="true"
@@ -324,7 +306,7 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
         <div ref={manifestoRef} className={styles.manifestoBlock}>
           <p className={styles.manifestoCopy}>
             Fresh dawn florals, handcrafted silver cradles, and opening-lotus name
-            reveals—proportioned for 8ft Hyderabad living rooms and grand banquet
+            reveals—styled across Hyderabad from 8ft living rooms to grand banquet
             halls.
           </p>
 
@@ -337,13 +319,13 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
               rel="noopener noreferrer"
               className={styles.primaryCta}
             >
-              <span>Plan Your Ceremony</span>
+              <span>Plan My Event</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </MagneticButton>
 
             <a
               href={`tel:${BRAND.phoneRaw}`}
-              className="border-b border-[rgba(20,16,12,0.3)] pb-0.5 font-editorial-mono text-[11.5px] tracking-[0.14em] uppercase text-[#14100C] hover:border-[#B57C1F] hover:text-[#B57C1F] transition-colors"
+              className="border-b border-[rgba(11,16,38,0.3)] pb-0.5 font-editorial-mono text-[11.5px] tracking-[0.14em] uppercase text-[#0B1026] hover:border-[#A9823A] hover:text-[#A9823A] transition-colors"
             >
               {BRAND.phoneDisplay}
             </a>
@@ -351,10 +333,10 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
         </div>
       </div>
 
-      {/* Far-Right Subtle Vertical Edge Hint */}
+      {/* Far-Right Subtle Vertical Edge Rail */}
       <div aria-hidden="true" className={styles.verticalHint}>
-        <span>Tap the sky for sparks</span>
-        <span className="text-[#B57C1F]">✦</span>
+        <span>Every detail, strung together</span>
+        <span className="text-[#C9A45C]">✦</span>
       </div>
 
       {/* Quiet 1px Hairline Hero Colophon Rail */}
@@ -365,14 +347,11 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
             <span>Max 8 Setups / Day</span>
             <button
               type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onReplayIntro();
-              }}
-              className="inline-flex items-center gap-1.5 text-[#14100C] hover:text-[#B57C1F] transition-colors cursor-pointer"
+              onClick={onReplayIntro}
+              className="inline-flex items-center gap-1.5 text-[#0B1026] hover:text-[#A9823A] transition-colors cursor-pointer"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
-              Replay Intro
+              Replay Pearl Thread
             </button>
           </div>
         </div>

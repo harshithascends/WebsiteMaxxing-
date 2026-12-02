@@ -2,11 +2,11 @@
 
 import { useCallback, useState } from 'react';
 import { Masthead } from '@/components/Masthead';
-import { IntroCurtain } from '@/components/IntroCurtain';
+import { PearlThreadIntro } from '@/components/PearlThreadIntro';
 import { Hero } from '@/components/Hero';
 
 export default function HomePage() {
-  const [introKey, setIntroKey] = useState(0);
+  const [replayNonce, setReplayNonce] = useState(0);
   const [heroReady, setHeroReady] = useState(false);
 
   const handleRevealStart = useCallback(() => {
@@ -19,14 +19,13 @@ export default function HomePage() {
 
   const handleReplayIntro = useCallback(() => {
     setHeroReady(false);
-    setIntroKey((k) => k + 1);
+    setReplayNonce((n) => n + 1);
   }, []);
 
   return (
     <>
-      <IntroCurtain
-        key={introKey}
-        playKey={introKey}
+      <PearlThreadIntro
+        replayNonce={replayNonce}
         onRevealStart={handleRevealStart}
         onComplete={handleIntroComplete}
       />
@@ -39,22 +38,22 @@ export default function HomePage() {
         {/* Quiet Editorial Runway so Lenis + GSAP ScrollTrigger Parallax Can Be Tested Live */}
         <section
           aria-label="Scroll preview checkpoint"
-          className="border-t border-[rgba(20,16,12,0.14)] bg-[#EBE3D5] py-24 sm:py-32"
+          className="border-t border-[rgba(11,16,38,0.14)] bg-[#EAE1D3] py-24 sm:py-32"
         >
           <div className="mx-auto max-w-[1380px] px-5 sm:px-9 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 space-y-3">
-              <p className="font-editorial-mono text-[10.5px] tracking-[0.22em] uppercase text-[#855710]">
-                Milestone 01 · Hero &amp; Intro Curtain Preview
+              <p className="font-editorial-mono text-[10.5px] tracking-[0.22em] uppercase text-[#856322]">
+                Milestone 01 · The Pearl Thread &amp; Editorial Hero
               </p>
-              <h2 className="font-editorial text-4xl sm:text-5xl leading-[1.02] text-[#14100C]">
-                Editorial scroll sections, Opening Lotus Planner, SVG grain &amp;
+              <h2 className="font-editorial text-4xl sm:text-5xl leading-[1.02] text-[#0B1026]">
+                Editorial scroll sections, Opening Lotus Planner, SVG paper grain &amp;
                 morphing cursor come next.
               </h2>
             </div>
-            <p className="lg:col-span-5 text-sm leading-relaxed text-[#6E655D]">
-              Scroll up and down to test Lenis inertia and GSAP ScrollTrigger parallax,
-              tap anywhere in the hero sky for live cold-pyro firecrackers, or hit
-              &ldquo;Replay Intro&rdquo; in the bottom-right hero rail.
+            <p className="lg:col-span-5 text-sm leading-relaxed text-[#64697D]">
+              Swipe or tap to string the pearls in the intro (or wait 3 seconds for
+              auto-play), then hit &ldquo;Replay Pearl Thread&rdquo; in the bottom-right
+              hero rail anytime to rewatch it.
             </p>
           </div>
         </section>
