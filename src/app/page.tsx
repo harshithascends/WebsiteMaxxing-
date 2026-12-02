@@ -6,7 +6,7 @@ import { PearlThreadIntro } from '@/components/PearlThreadIntro';
 import { Hero } from '@/components/Hero';
 import { CompactWorkSection } from '@/components/CompactWorkSection';
 import { ServicesIndex } from '@/components/ServicesIndex';
-import { CompactLotusPlanner } from '@/components/CompactLotusPlanner';
+import { CeremonyBloomPlanner } from '@/components/CeremonyBloomPlanner';
 import { MinimalFooter } from '@/components/MinimalFooter';
 import { GrainAndCursor } from '@/components/GrainAndCursor';
 import type { CeremonyId } from '@/data/ashvas';
@@ -46,7 +46,7 @@ export default function HomePage() {
         <Hero ready={heroReady} onReplayIntro={handleReplayIntro} />
         <CompactWorkSection />
         <ServicesIndex onSelectForPlanner={handleSelectForPlanner} />
-        <CompactLotusPlanner
+        <CeremonyBloomPlanner
           preselectedCeremony={preselectedCeremony}
           preselectNonce={preselectNonce}
         />

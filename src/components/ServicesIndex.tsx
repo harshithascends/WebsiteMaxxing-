@@ -89,7 +89,7 @@ export function ServicesIndex({ onSelectForPlanner }: ServicesIndexProps) {
                           onClick={() => onSelectForPlanner(service.id)}
                           className="text-[#96701D] font-medium underline underline-offset-4 cursor-pointer"
                         >
-                          Plan in Lotus →
+                          Plan This Ceremony →
                         </button>
                         <a
                           href={buildWhatsAppUrl(service.whatsappPrompt)}
@@ -145,7 +145,7 @@ export function ServicesIndex({ onSelectForPlanner }: ServicesIndexProps) {
                     onClick={() => onSelectForPlanner(current.id)}
                     className="inline-flex items-center gap-2 bg-[#C59B38] px-5 py-2.5 text-[11.5px] font-medium uppercase tracking-[0.1em] text-white hover:bg-[#96701D] transition-colors cursor-pointer"
                   >
-                    Plan in Lotus
+                    Plan This Ceremony
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </button>
 
