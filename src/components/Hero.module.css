@@ -1,0 +1,321 @@
+/* ==========================================================================
+   BESPOKE HERO MODULE — ASYMMETRIC 2D EDITORIAL SPREAD
+   Custom typography scale, off-grid arch mask, overlapping figure, vertical rail
+   ========================================================================== */
+
+.heroRoot {
+  position: relative;
+  min-height: 100svh;
+  padding-top: 74px;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.skyLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.stageGrid {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(32px, 5vh, 64px) var(--gutter) clamp(28px, 4vh, 48px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(16px, 2.2vw, 32px);
+  row-gap: clamp(24px, 3.6vh, 44px);
+  flex: 1;
+  align-items: start;
+}
+
+/* Top-left massive overlapping display typography */
+.titleBlock {
+  grid-column: 1 / 9;
+  grid-row: 1 / 2;
+  position: relative;
+  z-index: 25;
+  padding-top: clamp(6px, 2.4vh, 28px);
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(16px, 2.4vh, 26px);
+}
+
+.eyebrowRule {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background-color: var(--accent);
+}
+
+.headline {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(56px, 8.2vw, 128px);
+  font-weight: 400;
+  line-height: 0.91;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.headlineIndent {
+  padding-left: clamp(24px, 6.2vw, 108px);
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* Crisp subtle paper halo behind line 3 only where it crosses the photo edge */
+.headlineOverlap {
+  position: relative;
+  text-shadow: 0 2px 24px rgba(245, 240, 230, 0.82);
+}
+
+/* Right off-grid arch centerpiece (intentionally overlaps headline cols 7-8) */
+.visualColumn {
+  grid-column: 7 / 13;
+  grid-row: 1 / 3;
+  position: relative;
+  z-index: 12;
+  align-self: center;
+  justify-self: end;
+  width: min(100%, 560px);
+  margin-top: clamp(8px, 2vh, 26px);
+}
+
+.archWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.75;
+  will-change: transform;
+}
+
+/* Offset 1px brass architectural hairline arch */
+.brassArchOutline {
+  position: absolute;
+  inset: -14px -16px 16px 14px;
+  border: 1px solid var(--hairline-gold);
+  border-radius: 340px 340px 6px 6px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.archMask {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0% 0% 0% 0% round 340px 340px 4px 4px);
+  background-color: var(--paper-deep);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  will-change: clip-path, transform;
+}
+
+.archImage {
+  object-fit: cover;
+  object-position: 50% 56%;
+  transform: scale(1.06);
+  will-change: transform;
+}
+
+/* Off-grid secondary editorial figure overlapping lower-left of the arch */
+.insetFigure {
+  position: absolute;
+  left: clamp(-74px, -5.5vw, -36px);
+  bottom: clamp(18px, 3vh, 38px);
+  width: clamp(168px, 16vw, 224px);
+  background-color: var(--paper-bright);
+  border: 1px solid var(--hairline-strong);
+  padding: 7px 7px 9px;
+  z-index: 20;
+  will-change: transform;
+}
+
+.insetMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--paper-deep);
+}
+
+.insetCaption {
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Bottom-left calm editorial manifesto & magnetic CTA — generous space above */
+.manifestoBlock {
+  grid-column: 1 / 6;
+  grid-row: 2 / 3;
+  align-self: end;
+  position: relative;
+  z-index: 22;
+  border-top: 1px solid var(--hairline-strong);
+  padding-top: clamp(20px, 2.8vh, 30px);
+  max-width: 470px;
+}
+
+.manifestoCopy {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.ctaRow {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.primaryCta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--ink);
+  color: var(--paper);
+  padding: 15px 26px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.primaryCta:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFBF3;
+}
+
+/* Right vertical sky-tap hint */
+.verticalHint {
+  position: absolute;
+  right: clamp(12px, 1.6vw, 24px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+/* Bottom subtle 1px colophon strip inside hero */
+.heroFooterRail {
+  position: relative;
+  z-index: 15;
+  border-top: 1px solid var(--hairline);
+}
+
+.heroFooterInner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 14px var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Responsive tablet & mobile editorial stack */
+@media (max-width: 1024px) {
+  .stageGrid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    row-gap: 28px;
+  }
+
+  .titleBlock {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding-top: 12px;
+  }
+
+  .headlineIndent {
+    padding-left: clamp(20px, 8vw, 56px);
+  }
+
+  .visualColumn {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    width: min(100%, 460px);
+    margin-top: 0;
+  }
+
+  .archWrapper {
+    aspect-ratio: 4 / 4.2;
+  }
+
+  .brassArchOutline {
+    inset: -10px -10px 10px 10px;
+  }
+
+  .insetFigure {
+    left: 12px;
+    bottom: 14px;
+    width: 176px;
+  }
+
+  .manifestoBlock {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    max-width: 100%;
+  }
+
+  .verticalHint {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .headline {
+    font-size: clamp(48px, 14vw, 68px);
+  }
+
+  .insetFigure {
+    width: 148px;
+    padding: 5px 5px 7px;
+  }
+}

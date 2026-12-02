@@ -1,0 +1,137 @@
+/* ==========================================================================
+   ASHVAS EVENTS — BESPOKE 2D EDITORIAL DESIGN SYSTEM
+   One Art Direction: Archival Ivory Paper + Espresso Ink + Burnished Temple Gold
+   Zero glassmorphism. Zero purple gradients. Crisp 1px print-magazine hairlines.
+   ========================================================================== */
+
+:root {
+  --paper: #F5F0E6;
+  --paper-deep: #EBE3D5;
+  --paper-bright: #FBF8F2;
+  --ink: #14100C;
+  --ink-soft: #3B332C;
+  --muted: #6E655D;
+  --accent: #B57C1F;
+  --accent-bright: #EAB95A;
+  --accent-deep: #855710;
+  --curtain: #110D0A;
+  --hairline: rgba(20, 16, 12, 0.14);
+  --hairline-strong: rgba(20, 16, 12, 0.28);
+  --hairline-gold: rgba(181, 124, 31, 0.42);
+  --gutter: clamp(18px, 4vw, 56px);
+  --max: 1380px;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+  margin: 0;
+}
+
+::selection {
+  background-color: rgba(181, 124, 31, 0.22);
+  color: var(--ink);
+}
+
+/* Lenis smooth scroll baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Editorial typography helpers */
+.font-editorial {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-grotesk {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-editorial-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.font-telugu {
+  font-family: var(--font-telugu), Georgia, serif;
+}
+
+/* Split-line mask container for GPU-only yPercent reveals */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* Editorial hairline utilities */
+.rule-b {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.rule-t {
+  border-top: 1px solid var(--hairline);
+}
+
+.rule-all {
+  border: 1px solid var(--hairline);
+}
+
+/* Subtle underlined link reveal */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.32);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-inner {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
