@@ -46,7 +46,7 @@ interface FlashRing {
 }
 
 const CURTAIN_PALETTE = ['#F7D894', '#FFF1CE', '#EAB95A', '#DF8B3B', '#D4663A'];
-const HERO_PALETTE = ['#B57C1F', '#946113', '#C98F2E', '#C45B2C', '#7A4E0D'];
+const HERO_PALETTE = ['#9E6410', '#B57C1F', '#C44D24', '#7D4B09', '#D18921'];
 
 export const FirecrackerCanvas = forwardRef<
   FirecrackerCanvasHandle,
@@ -108,8 +108,8 @@ export const FirecrackerCanvas = forwardRef<
         x,
         y,
         radius: 4,
-        maxRadius: mode === 'curtain' ? 76 : intense ? 68 : 48,
-        alpha: mode === 'curtain' ? 0.55 : intense ? 0.4 : 0.24,
+        maxRadius: mode === 'curtain' ? 76 : intense ? 78 : 54,
+        alpha: mode === 'curtain' ? 0.58 : intense ? 0.56 : 0.36,
         color: baseColor,
       });
 
@@ -120,25 +120,27 @@ export const FirecrackerCanvas = forwardRef<
           mode === 'curtain'
             ? 1.8 + Math.random() * 4.4
             : intense
-              ? 1.6 + Math.random() * 3.8
-              : 1.1 + Math.random() * 2.5;
+              ? 1.8 + Math.random() * 4.2
+              : 1.25 + Math.random() * 2.8;
 
         sparks.push({
           x,
           y,
           vx: Math.cos(angle) * speedBase,
-          vy: Math.sin(angle) * speedBase - (mode === 'curtain' ? 0.45 : 0.25),
-          alpha: mode === 'curtain' ? 0.96 : intense ? 0.85 : 0.62,
+          vy: Math.sin(angle) * speedBase - (mode === 'curtain' ? 0.45 : 0.28),
+          alpha: mode === 'curtain' ? 0.96 : intense ? 0.95 : 0.78,
           decay:
             mode === 'curtain'
               ? 0.011 + Math.random() * 0.009
-              : 0.012 + Math.random() * 0.01,
+              : 0.01 + Math.random() * 0.009,
           size:
             mode === 'curtain'
               ? 1.2 + Math.random() * 1.9
-              : 1.0 + Math.random() * 1.5,
+              : intense
+                ? 1.35 + Math.random() * 1.8
+                : 1.15 + Math.random() * 1.55,
           color: i % 3 === 0 ? secondColor : baseColor,
-          twinkle: Math.random() > 0.45 ? 1 : 0,
+          twinkle: Math.random() > 0.4 ? 1 : 0,
           phase: Math.random() * Math.PI * 2,
           trail: [{ x, y }],
         });

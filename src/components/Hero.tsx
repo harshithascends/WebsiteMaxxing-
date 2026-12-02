@@ -343,7 +343,7 @@ export function Hero({ ready, onReplayIntro }: HeroProps) {
 
             <a
               href={`tel:${BRAND.phoneRaw}`}
-              className="editorial-link font-editorial-mono text-[11.5px] tracking-[0.14em] uppercase text-[#14100C]"
+              className="border-b border-[rgba(20,16,12,0.3)] pb-0.5 font-editorial-mono text-[11.5px] tracking-[0.14em] uppercase text-[#14100C] hover:border-[#B57C1F] hover:text-[#B57C1F] transition-colors"
             >
               {BRAND.phoneDisplay}
             </a>
