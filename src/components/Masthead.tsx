@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '@/data/ashvas';
+import { AshvasLogo } from './AshvasLogo';
 
 const LINKS = [
   { label: 'Work', href: '#work' },
@@ -17,30 +18,13 @@ export function Masthead() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-[2px] border-b border-[rgba(197,155,56,0.22)]">
       <div className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between px-5 sm:px-10">
-        {/* Ultra-Minimal Gold & White Mark + Wordmark */}
+        {/* Bespoke Chandelier-Gold & Pearl ASHVAS EVENTS Logo */}
         <a
           href="#top"
           aria-label="Ashvas Events"
-          className="inline-flex items-center gap-2.5 text-[#171410] focus:outline-none"
+          className="inline-flex items-center focus:outline-none"
         >
-          <svg
-            width="18"
-            height="22"
-            viewBox="0 0 30 36"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              d="M3 34V15C3 8.37258 8.37258 3 15 3C21.6274 3 27 8.37258 27 15V34"
-              stroke="#C59B38"
-              strokeWidth="2"
-            />
-            <circle cx="15" cy="17" r="3.5" fill="#C59B38" />
-          </svg>
-          <span className="font-editorial text-[21px] font-medium tracking-[0.12em] uppercase leading-none text-[#171410]">
-            Ashvas
-          </span>
+          <AshvasLogo variant="compact" tone="light" size="sm" />
         </a>
 
         {/* Minimal Desktop Navigation */}

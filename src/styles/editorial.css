@@ -72,8 +72,41 @@ html.lenis body {
   font-family: var(--font-display), Georgia, serif;
 }
 
+.font-logo {
+  font-family: var(--font-logo), Georgia, serif;
+}
+
 .font-clean {
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Luminous metallic chandelier-gold foil typography for Ashvas Events brand logo */
+.gold-chandelier-text {
+  background: linear-gradient(
+    105deg,
+    #825911 0%,
+    #C4962E 24%,
+    #EBD07C 46%,
+    #A6791A 70%,
+    #D6B152 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-chandelier-text-dark {
+  background: linear-gradient(
+    105deg,
+    #CFA33E 0%,
+    #F9E6A4 32%,
+    #FFF4CE 50%,
+    #D9AF4A 74%,
+    #F4DA88 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Masked line-by-line GSAP reveal (generous descender clearance for g/y/p) */

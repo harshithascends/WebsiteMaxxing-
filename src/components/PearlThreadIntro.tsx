@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AshvasLogo } from './AshvasLogo';
 
 /**
  * ============================================================================
@@ -692,9 +693,9 @@ export function PearlThreadIntro({
         {PEARL_THREAD_CONFIG.skipLabel}
       </button>
 
-      {/* Ultra-Minimal Centered Brand Reveal Inside the Illuminated Pearl Arch (No Telugu, No Clutter) */}
+      {/* Bespoke Chandelier-Gold ASHVAS EVENTS Logo Inside the Illuminated Pearl Arch */}
       <div
-        className={`pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-8 text-center transition-all duration-700 ease-out ${
+        className={`pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center transition-all duration-700 ease-out ${
           showLogo
             ? expandingOut
               ? 'opacity-0 scale-110'
@@ -702,31 +703,7 @@ export function PearlThreadIntro({
             : 'opacity-0 scale-95'
         }`}
       >
-        {/* Ultra-Minimal Single-Stroke Pearl-in-Arch Mark */}
-        <svg
-          width="30"
-          height="36"
-          viewBox="0 0 30 36"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-          className="mb-4"
-        >
-          <path
-            d="M3 34V15C3 8.37258 8.37258 3 15 3C21.6274 3 27 8.37258 27 15V34"
-            stroke="#E6BD63"
-            strokeWidth="1.2"
-          />
-          <circle cx="15" cy="17" r="3" fill="#FFFBF3" />
-        </svg>
-
-        <span className="font-editorial text-[clamp(36px,6vw,58px)] leading-none tracking-[0.14em] uppercase text-[#FFFBF3]">
-          {PEARL_THREAD_CONFIG.companyName}
-        </span>
-
-        <p className="mt-3.5 font-editorial text-lg sm:text-xl italic text-[#F5EFE6]/80">
-          {PEARL_THREAD_CONFIG.tagline}
-        </p>
+        <AshvasLogo variant="full" tone="dark" size="md" />
       </div>
     </div>
   );

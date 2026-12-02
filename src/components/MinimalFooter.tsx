@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '@/data/ashvas';
+import { AshvasLogo } from './AshvasLogo';
 
 export function MinimalFooter() {
   return (
@@ -9,11 +10,9 @@ export function MinimalFooter() {
     >
       <div className="mx-auto max-w-[1320px] px-5 sm:px-10 py-14 sm:py-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-10 border-b border-[rgba(197,155,56,0.22)]">
-          <div className="space-y-2">
-            <h2 className="font-editorial text-4xl sm:text-5xl tracking-[-0.03em] leading-none text-[#171410]">
-              Ashvas <span className="italic text-[#C59B38]">Events</span>
-            </h2>
-            <p className="text-sm text-[#766D60]">
+          <div className="space-y-3">
+            <AshvasLogo variant="full" tone="light" size="md" className="items-start" />
+            <p className="text-sm text-[#766D60] pt-1">
               Machabollaram, Hyderabad · Up to 8 celebrations a day.
             </p>
           </div>

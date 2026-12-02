@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Playfair_Display } from 'next/font/google';
+import { Cinzel, Inter, Playfair_Display } from 'next/font/google';
 import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
 import './globals.css';
 
@@ -8,6 +8,13 @@ const playfair = Playfair_Display({
   weight: ['400', '500', '600'],
   style: ['normal', 'italic'],
   variable: '--font-display',
+  display: 'swap',
+});
+
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-logo',
   display: 'swap',
 });
 
@@ -47,7 +54,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      className={`${playfair.variable} ${cinzel.variable} ${inter.variable}`}
+    >
       <body>
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
