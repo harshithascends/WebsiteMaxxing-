@@ -931,6 +931,106 @@
       #intro.shutter-up { opacity: 0; }
       .reveal-line > span { transform: none; }
     }
+    /* ===== Theme: chalk & ink poster =====
+       Flat and matte, no glass: chalk paper, ink type, thick borders, hard offset shadows,
+       one flat cyan accent. Dark zones (header, footer, intro, pass card, chat, lightbox)
+       re-declare the dark tokens so the white-and-cyan logo stays readable. */
+    :root {
+      --bg: #ECE8E1; --bg-raised: #F8F6F1; --bg-sunken: #E2DDD3;
+      --line: rgba(20,20,20,.14); --line-strong: #141414;
+      --text: #141414; --text-dim: #4D4A45; --text-faint: #7B776F;
+      --accent: #0B84C6; --on-accent: #FFFFFF;
+      --ink: #141414; --cyan-bright: #3FC1EE;
+      --radius: 0px; --shadow-hard: 5px 5px 0 #141414;
+    }
+    .hdr, footer, #intro, .pass-face, .wa-card, .lightbox {
+      --bg: #141414; --bg-raised: #1E1E1E; --bg-sunken: #0F0F0F;
+      --line: rgba(255,255,255,.12); --line-strong: rgba(255,255,255,.3);
+      --text: #F2EFE9; --text-dim: #BDB8B0; --text-faint: #8C877F;
+      --accent: #3FC1EE; --on-accent: #04131C;
+    }
+    *, *::before, *::after { text-shadow: none !important; }
+    body { background: var(--bg); }
+    .grain, .intro-glow, .surface::before, .num-item::before, .lift-door::after, .hero-bg { display: none; }
+    .logo-aura, .logo-aura:hover, .brand:hover .logo-aura, .intro-logo-wrap img { filter: none; }
+    .hero::before { background: none; }
+
+    /* Header: solid ink bar, square nav */
+    .hdr, .hdr.stuck { background: var(--ink); backdrop-filter: none; border-bottom: 3px solid var(--cyan-bright); }
+    .nav, .nav a, .nav-pill { border-radius: 0; }
+    .nav { background: transparent; border-color: rgba(255,255,255,.18); }
+    .nav-pill { background: var(--cyan-bright); border-color: var(--cyan-bright); box-shadow: none; }
+    .nav a.active { color: var(--ink); }
+    .menu-btn { color: #F2EFE9; border-color: rgba(255,255,255,.3); }
+
+    /* Cards and controls */
+    .surface { background: var(--bg-raised); border: 2px solid var(--ink); box-shadow: var(--shadow-hard); }
+    .surface:hover { border-color: var(--ink); }
+    .btn { border-radius: 0; }
+    .btn-accent, .btn-wa, .btn-outline, .btn-dark { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover, .btn-wa:hover { filter: none; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .btn-outline { background: var(--bg-raised); color: var(--ink); }
+    .hdr .btn-accent { border-color: var(--cyan-bright); box-shadow: none; }
+    .chip { background: var(--bg-raised); border: 1.5px solid var(--ink); border-radius: 0; }
+    .goal-pill, .live-pill { border-radius: 0; border-color: var(--ink); }
+    .goal-pill:hover { box-shadow: 3px 3px 0 var(--ink); }
+    .field input, .field select { background: #fff; border: 2px solid var(--ink); }
+    .chalk-sep { height: 3px; background: var(--ink); }
+
+    /* Sections */
+    .numbers { background: var(--ink); border-block: 0; }
+    .numbers .num-val { color: #F2EFE9; }
+    .numbers .num-val em { color: var(--cyan-bright); }
+    .numbers .num-lbl { color: #BDB8B0; }
+    .numbers .num-src { color: #8C877F; }
+    .numbers .num-item { border-color: rgba(255,255,255,.14); }
+    .plan-plate[aria-pressed="true"] { background: #D7EEF9; border-color: var(--ink); }
+    .mini-bar-viz { background: #fff; border: 2px solid var(--ink); }
+    .time-table th, .time-table td { border-bottom: 1.5px solid var(--line); }
+    .time-table tr.is-today { background: #D7EEF9; }
+    .gal-item { border: 2px solid var(--ink); }
+    .gal-item:hover { border-color: var(--ink); box-shadow: var(--shadow-hard); }
+    .gal-cap { color: #fff; }
+    .gal-cap span:last-child { color: var(--cyan-bright); }
+    .map-frame { border: 2px solid var(--ink); }
+    .map-frame iframe { filter: grayscale(.7) contrast(1.05); }
+    .closing { background: var(--accent); color: #fff; border-block: 3px solid var(--ink); }
+    .closing h2, .closing .hit { color: #fff; }
+    .closing .btn-dark { background: var(--ink); color: #fff; }
+    .closing .resting-bar span { background: #fff; }
+    .mob-bar { background: var(--bg-raised); border-top: 2px solid var(--ink); }
+    .wa-fab { animation: none; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+    .wa-card { border-radius: 0; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+    .wa-row.user .wa-bubble { background: var(--cyan-bright); box-shadow: none; }
+    .wa-card { background: #141414; }
+    .wa-head { background: #1E1E1E; border-bottom: 3px solid var(--cyan-bright); }
+    .wa-avatar::after { border-color: #1E1E1E; }
+    .wa-stream { background: #141414; }
+    .wa-row.bot .wa-bubble { background: #232323; border-radius: 0; }
+    .wa-row.user .wa-bubble { border-radius: 0; }
+    .wa-chips { background: #1A1A1A; }
+    .wa-chip { border-radius: 0; }
+    .wa-input-bar { background: #101010; }
+    .wa-input-bar input { background: #1E1E1E; border-radius: 0; }
+
+    /* Hero elevator, matte version */
+    .lift-head { background: var(--ink); border: 2px solid var(--ink); border-radius: 0; box-shadow: 4px 4px 0 var(--accent); }
+    .lift-floor { color: var(--cyan-bright); }
+    .lift-zone { color: #BDB8B0; }
+    .lift.ding .lift-head { animation: liftDingFlat .8s ease; }
+    @keyframes liftDingFlat { 30% { box-shadow: 4px 4px 0 var(--cyan-bright); border-color: var(--cyan-bright); } }
+    .lift-frame { background: var(--ink); padding: 10px; border-radius: 0; box-shadow: 10px 10px 0 var(--accent); }
+    .lift-car { border-radius: 0; }
+    .lift-door { background: #C3C6C9; }
+    .lift-door.left { box-shadow: inset -2px 0 0 var(--ink); }
+    .lift-door.right { box-shadow: none; }
+    .lift-door img { opacity: .55; filter: grayscale(1) brightness(.2); }
+    .lift-btn { color: var(--text-dim); }
+    .lift-btn::before { background: var(--bg-raised); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+    .lift-btn:hover::before { box-shadow: 3px 3px 0 var(--accent); }
+    .lift-btn.is-on { color: var(--accent); }
+    .lift-btn.is-on::before { background: var(--accent); box-shadow: 3px 3px 0 var(--ink); }
   </style>
 </head>
 <body>
