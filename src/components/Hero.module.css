@@ -1,24 +1,20 @@
 /* ==========================================================================
-   WHITE & GOLD EDITORIAL HERO — WIDE FULL-FRAME STAGE BESIDE SLOGAN
-   No cone/arch crop: full rectangular Grand Floral Crescent & Chandelier Stage
-   in generous scale so every floral pillar and chandelier shines.
+   HERO: "Every swing, a blessing."
+   Signature element: a gold uyyala arch hanging on jasmine-wrapped chains,
+   swinging gently with real Ashvas setups inside. Petals fall around it.
+   Only transform and opacity are animated.
    ========================================================================== */
 
 .heroRoot {
   position: relative;
   min-height: 100svh;
-  padding: 68px var(--gutter) 28px;
+  padding: 124px var(--gutter) 40px;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
   overflow: hidden;
-  /* Pure radiant bridal white with whisper-soft warm champagne glow */
-  background: radial-gradient(
-    ellipse 80% 70% at 72% 46%,
-    #FFFDF8 0%,
-    #FFFFFF 54%,
-    #FAF6EC 100%
-  );
+  background:
+    radial-gradient(ellipse 55% 60% at 74% 42%, rgba(235, 208, 124, 0.22) 0%, rgba(235, 208, 124, 0) 70%),
+    radial-gradient(ellipse 80% 70% at 20% 90%, #FAF6EC 0%, #FFFFFF 60%);
   color: var(--ink);
 }
 
@@ -27,164 +23,515 @@
   z-index: 10;
   width: 100%;
   max-width: var(--max);
-  margin: auto;
-  padding: clamp(20px, 3.6vh, 44px) 0;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: clamp(24px, 3.2vw, 48px);
-  row-gap: 24px;
   align-items: center;
 }
 
-/* Left: Minimal Bold Reckless-Style Slogan */
-.quoteWrap {
-  grid-column: 1 / 6;
-  text-align: left;
-  will-change: transform;
+/* ---------- Left: copy ---------- */
+.copy {
+  grid-column: 1 / 7;
 }
 
-.quoteDisplay {
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.eyebrowRule {
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.headline {
+  margin: 0;
   font-family: var(--font-display), Georgia, serif;
   font-weight: 400;
-  font-size: clamp(40px, 4.55vw, 72px);
-  line-height: 0.96;
-  letter-spacing: -0.038em;
+  font-size: clamp(46px, 5.6vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   color: #171410;
-  margin: 0;
 }
 
-.capsLine {
-  letter-spacing: -0.025em;
-  font-weight: 400;
-  color: #96701D;
+/* Pinyon swashes need extra room inside the reveal mask */
+.scriptMask {
+  padding: 0.05em 0.2em 0.3em 0.08em;
+  margin: -0.12em -0.2em -0.3em -0.08em;
 }
 
-.dashMark {
-  font-weight: 300;
-  letter-spacing: -0.06em;
-  margin-right: 0.02em;
-  color: #C59B38;
+.scriptLine {
+  font-family: var(--font-script), 'Snell Roundhand', cursive;
+  font-size: 1.32em;
+  line-height: 1.05;
+  letter-spacing: 0;
+  background: linear-gradient(105deg, #825911 0%, #C4962E 28%, #EBD07C 50%, #A6791A 74%, #D6B152 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.accentDot {
-  color: #C59B38;
+.lede {
+  max-width: 34rem;
+  margin: 22px 0 0;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.6;
+  color: var(--ink-soft);
 }
 
-/* Right: BIG, WIDE, FULL-RECTANGULAR Grand Floral Crescent & Chandelier Stage */
-.mediaWrap {
-  grid-column: 6 / 13;
-  width: 100%;
+.lede strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.telugu {
+  margin: 10px 0 0;
+  font-family: var(--font-telugu), var(--font-sans), sans-serif;
+  font-size: clamp(15px, 1.1vw, 16.5px);
+  color: var(--gold-deep);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 20px 0 0;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.statusDot {
   position: relative;
-  will-change: transform;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22A55A;
 }
 
-.stageFrame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10.2;
-  overflow: hidden;
-  border-radius: 6px;
-  border: 1px solid rgba(197, 155, 56, 0.42);
-  background-color: #FAF7F0;
-  padding: 6px;
-  box-shadow:
-    0 24px 64px rgba(150, 112, 29, 0.12),
-    0 4px 18px rgba(23, 20, 16, 0.05);
-  will-change: transform, opacity;
+.statusDot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #22A55A;
+  animation: statusPing 2s ease-out infinite;
 }
 
-.stageInner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 3px;
+@keyframes statusPing {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }
 
-.stageImage {
-  object-fit: cover;
-  /* Centered full wide view showing both left & right floral crescent pillars while cropping top-right camera */
-  object-position: 48% 58%;
-  transform: scale(1.04);
-  will-change: transform;
-}
-
-/* Clean White & Gold Bottom Bar */
-.heroBottom {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  max-width: var(--max);
-  margin: 0 auto;
+.actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(197, 155, 56, 0.28);
+  gap: 12px;
+  margin-top: 28px;
 }
 
-.primaryAction {
+.primaryAction,
+.whatsAction {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background-color: #C59B38;
-  color: #FFFFFF;
-  padding: 13px 28px;
+  padding: 14px 26px;
+  border-radius: 999px;
   font-size: 12.5px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: 0 8px 24px rgba(197, 155, 56, 0.28);
-  cursor: pointer;
   white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.primaryAction {
+  background-color: #C59B38;
+  color: #FFFFFF;
+  box-shadow: 0 10px 28px rgba(197, 155, 56, 0.32);
 }
 
 .primaryAction:hover {
   background-color: #96701D;
-  box-shadow: 0 10px 28px rgba(150, 112, 29, 0.34);
 }
 
-/* Tablet & Mobile */
+.whatsAction {
+  background-color: #1FAF54;
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(31, 175, 84, 0.28);
+}
+
+.whatsAction:hover {
+  background-color: #178A42;
+}
+
+.subLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 22px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.subLinks a:hover,
+.subLinks button:hover {
+  color: var(--gold-deep);
+}
+
+/* ---------- Right: the uyyala stage ---------- */
+.stage {
+  grid-column: 7 / 13;
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  justify-self: center;
+  padding-top: 4px;
+}
+
+.beam {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 400 / 26;
+  filter: drop-shadow(0 4px 6px rgba(150, 112, 29, 0.25));
+}
+
+.swing {
+  position: relative;
+  z-index: 2;
+  margin-top: -8px;
+  /* Stops the arch's top margin collapsing through, so the chains meet the beam */
+  display: flow-root;
+  transform-origin: 50% 0;
+  cursor: grab;
+  will-change: transform;
+}
+
+.strand {
+  position: absolute;
+  top: 0;
+  width: 16px;
+  height: 100px;
+}
+
+/* Strands sit at 30% / 70%, where they meet the arch curve */
+.strandLeft {
+  left: calc(30% - 8px);
+}
+
+.strandRight {
+  left: calc(70% - 8px);
+}
+
+.arch {
+  position: relative;
+  margin-top: 82px;
+  aspect-ratio: 4 / 4.7;
+  padding: 6px;
+  border-radius: 50% 50% 16px 16px / 34% 34% 16px 16px;
+  background: linear-gradient(140deg, #A6791A 0%, #EBD07C 30%, #C4962E 55%, #F4DA88 78%, #96701D 100%);
+  box-shadow:
+    0 30px 60px rgba(150, 112, 29, 0.22),
+    0 6px 16px rgba(23, 20, 16, 0.08);
+}
+
+.archInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50% 50% 11px 11px / 33% 33% 11px 11px;
+  background: #FAF7F0;
+  /* Keeps the rounded clip on Safari while children animate */
+  isolation: isolate;
+}
+
+.archInner::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  z-index: 3;
+  border: 1px solid rgba(255, 248, 225, 0.7);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.slide {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 1.2s ease;
+}
+
+.slideActive {
+  opacity: 1;
+  animation: kenBurns 5.6s ease-out forwards;
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.archGloss {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(23, 20, 16, 0) 62%, rgba(23, 20, 16, 0.28) 100%),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 38%);
+}
+
+.plaque {
+  position: relative;
+  z-index: 4;
+  width: max-content;
+  min-width: 62%;
+  margin: -26px auto 0;
+  padding: 10px 26px 11px;
+  border: 1px solid #C59B38;
+  border-radius: 999px;
+  background: #FFFDF8;
+  box-shadow: 0 10px 24px rgba(150, 112, 29, 0.18);
+  text-align: center;
+}
+
+.plaqueText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: plaqueIn 0.6s ease-out;
+}
+
+@keyframes plaqueIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.plaqueLabel {
+  font-family: var(--font-logo), Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #96701D;
+}
+
+.plaqueSub {
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.progress {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.progressItem {
+  width: 34px;
+  height: 14px;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.progressItem::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background: rgba(197, 155, 56, 0.25);
+}
+
+.progressFill {
+  display: block;
+  height: 2px;
+  margin-top: -2px;
+  background: #C59B38;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.progressOn {
+  animation: progressRun linear forwards;
+}
+
+@keyframes progressRun {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.stageNote {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Falling rose petals ---------- */
+.petals {
+  position: absolute;
+  inset: -40px -30px 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: -20px;
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(135deg, #F7C6CE 0%, #E89BA6 60%, #D47C8A 100%);
+  opacity: 0;
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.petal:nth-child(3n) {
+  background: linear-gradient(135deg, #FFFDF6 0%, #F1E7CF 100%);
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(var(--drift), 640px, 0) rotate(300deg);
+    opacity: 0;
+  }
+}
+
+/* Off-screen or reduced motion: freeze CSS loops */
+.paused .petal,
+.paused .statusDot::after,
+.paused .slideActive,
+.paused .progressOn {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petals {
+    display: none;
+  }
+  .statusDot::after,
+  .slideActive {
+    animation: none;
+  }
+}
+
+/* ---------- Tablet & mobile ---------- */
 @media (max-width: 1024px) {
+  .heroRoot {
+    padding-top: 118px;
+  }
+
   .heroGrid {
     grid-template-columns: 1fr;
-    padding: 16px 0 20px;
-    row-gap: 22px;
+    row-gap: 36px;
   }
 
-  .quoteWrap {
-    grid-column: 1 / -1;
-    text-align: center;
-  }
-
-  .quoteDisplay {
-    font-size: clamp(42px, 10.5vw, 72px);
-  }
-
-  .mediaWrap {
+  .copy,
+  .stage {
     grid-column: 1 / -1;
   }
 
-  .stageFrame {
-    aspect-ratio: 16 / 10;
-    padding: 4px;
+  .stage {
+    max-width: 380px;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .heroRoot {
-    padding-bottom: 22px;
+    padding: 112px var(--gutter) 28px;
   }
 
-  .quoteDisplay {
-    font-size: clamp(38px, 12vw, 54px);
-    line-height: 0.96;
+  .headline {
+    font-size: clamp(42px, 12vw, 58px);
   }
 
-  .stageFrame {
-    aspect-ratio: 16 / 10.5;
+  .lede {
+    margin-top: 16px;
+  }
+
+  /* The bottom bar already carries Call and WhatsApp on phones */
+  .actions {
+    display: none;
+  }
+
+  .subLinks {
+    margin-top: 16px;
+  }
+
+  .stage {
+    max-width: 300px;
+  }
+
+  .arch {
+    margin-top: 62px;
+  }
+
+  .strand {
+    width: 12px;
+    height: 75px;
+  }
+
+  .strandLeft {
+    left: calc(30% - 6px);
+  }
+
+  .strandRight {
+    left: calc(70% - 6px);
   }
 }

@@ -30,11 +30,11 @@ export function AshvasLogo({
 
   const sizeConfig = {
     sm: {
-      wordClass: 'text-[19px] sm:text-[21px] tracking-[0.1em]',
-      eventsClass: 'text-[16px] sm:text-[18px] tracking-[0.14em]',
-      ornamentW: 26,
-      ornamentH: 20,
-      ornamentTop: '-top-[13px]',
+      wordClass: 'text-[22px] sm:text-[29px] tracking-[0.1em]',
+      eventsClass: 'text-[18px] sm:text-[24px] tracking-[0.14em]',
+      ornamentW: 34,
+      ornamentH: 26,
+      ornamentTop: '-top-[17px]',
       tagClass: 'text-[10px] tracking-[0.2em]',
       lineW: 'w-8',
       padTop: 'pt-2.5',

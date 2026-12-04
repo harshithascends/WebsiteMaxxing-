@@ -279,6 +279,8 @@ export function CeremonyBloomPlanner({
           size: 1.3 + Math.random() * 1.8,
         });
       }
+      // Wake the loop only when there are sparkles to draw
+      if (!rafId) rafId = window.requestAnimationFrame(loop);
     };
 
     const drawStar = (x: number, y: number, r: number, a: number) => {
@@ -313,10 +315,9 @@ export function CeremonyBloomPlanner({
         }
         drawStar(m.x, m.y, m.size, m.alpha);
       }
-      rafId = window.requestAnimationFrame(loop);
+      // Sleep once every sparkle has faded; spawnPollen wakes it again
+      rafId = motes.length ? window.requestAnimationFrame(loop) : 0;
     };
-
-    rafId = window.requestAnimationFrame(loop);
 
     return () => {
       window.cancelAnimationFrame(rafId);
@@ -447,12 +448,31 @@ export function CeremonyBloomPlanner({
   return (
     <section
       id="planner"
-      className="bg-[#FAF7F0] py-16 sm:py-22 text-[#171410] border-t border-[rgba(197,155,56,0.26)]"
+      className="relative overflow-hidden bg-[#FAF7F0] py-16 sm:py-22 text-[#171410] border-t border-[rgba(197,155,56,0.26)]"
     >
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[10%] top-[18%] h-[720px] w-[720px] rounded-full bg-[radial-gradient(circle,rgba(235,208,124,0.32)_0%,rgba(235,208,124,0)_68%)]"
+      />
+      <div className="relative mx-auto max-w-[1320px] px-5 sm:px-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-6 sm:mb-10 border-b border-[rgba(197,155,56,0.24)]">
+          <div>
+            <h2 className="font-editorial text-[clamp(34px,4.5vw,54px)] leading-[0.98] tracking-[-0.03em] text-[#171410]">
+              Plan your <span className="italic text-[#C59B38]">function</span>
+            </h2>
+            <p lang="te" className="mt-3 text-[15px] text-[#96701D]" style={{ fontFamily: 'var(--font-telugu), var(--font-sans), sans-serif' }}>
+              మీ వేడుక వివరాలు చెప్పండి, మేము అలంకరిస్తాము.
+            </p>
+          </div>
+          <p className="max-w-sm text-[13.5px] leading-relaxed text-[#766D60]">
+            Six quick taps. The rose blooms as you go, and your plan opens on WhatsApp
+            ready to send. No forms, no waiting.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left: Interactive Multi-Layered Sculpted Champagne Garden Rose */}
-          <div className="lg:col-span-5 flex flex-col items-center text-center">
+          <div className="lg:col-span-6 flex flex-col items-center text-center">
             <div
               ref={stageRef}
               onPointerMove={handleStagePointerMove}
@@ -466,7 +486,7 @@ export function CeremonyBloomPlanner({
                 );
                 setPulseWave((w) => w + 1);
               }}
-              className="relative w-full max-w-[320px] sm:max-w-[380px] aspect-square flex items-center justify-center cursor-pointer select-none"
+              className="relative w-full max-w-[340px] sm:max-w-[470px] lg:max-w-[560px] aspect-square flex items-center justify-center cursor-pointer select-none"
             >
               {/* Soft Ambient Botanical Glow that shifts with hovered ceremony */}
               <div
@@ -752,27 +772,27 @@ export function CeremonyBloomPlanner({
                     <circle
                       cx="220"
                       cy="220"
-                      r="36"
+                      r="46"
                       fill="url(#roseHeart)"
                       stroke="#C59B38"
                       strokeWidth="1.35"
                     />
                     <text
                       x="220"
-                      y="216"
+                      y="212"
                       textAnchor="middle"
                       fill="#8C6516"
-                      style={{ fontSize: '8.5px', letterSpacing: '0.18em', fontWeight: 600 }}
+                      style={{ fontSize: '10px', letterSpacing: '0.18em', fontWeight: 600 }}
                     >
                       {step === 6 ? 'BLOOMED' : `STEP 0${step}`}
                     </text>
                     <text
                       x="220"
-                      y="233"
+                      y="236"
                       textAnchor="middle"
                       fill="#171410"
                       className="font-editorial"
-                      style={{ fontSize: '16.5px' }}
+                      style={{ fontSize: '22px' }}
                     >
                       {bloomPercent}%
                     </text>
@@ -810,7 +830,14 @@ export function CeremonyBloomPlanner({
           </div>
 
           {/* Right: Crisp Pure-White & Gold 6-Step Wizard Card */}
-          <div className="lg:col-span-7 rounded-[6px] border border-[rgba(197,155,56,0.38)] bg-white p-6 sm:p-9 shadow-[0_14px_42px_rgba(150,112,29,0.08)]">
+          <div className="relative lg:col-span-6 overflow-hidden rounded-[22px] border border-[rgba(197,155,56,0.38)] bg-white p-6 pt-8 sm:p-10 sm:pt-12 shadow-[0_30px_70px_rgba(150,112,29,0.14)]">
+            {/* Step progress along the top edge */}
+            <div className="absolute inset-x-0 top-0 h-[4px] bg-[rgba(197,155,56,0.14)]" aria-hidden="true">
+              <div
+                className="h-full origin-left bg-gradient-to-r from-[#A6791A] via-[#EBD07C] to-[#C59B38] transition-transform duration-700"
+                style={{ transform: `scaleX(${step / 6})` }}
+              />
+            </div>
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#C59B38] mb-2">
               Ceremony Bloom Planner · 0{step} / 06
             </p>
@@ -842,7 +869,7 @@ export function CeremonyBloomPlanner({
                   <button
                     type="button"
                     onClick={() => setStep(2)}
-                    className="inline-flex items-center gap-2 bg-[#C59B38] px-6 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-[#96701D] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#C59B38] px-6 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-[#96701D] transition-colors cursor-pointer"
                   >
                     Continue <ArrowRight className="h-3.5 w-3.5" />
                   </button>
@@ -985,7 +1012,7 @@ export function CeremonyBloomPlanner({
                   <button
                     type="button"
                     onClick={() => setStep(5)}
-                    className="inline-flex items-center gap-2 bg-[#C59B38] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-[#96701D] cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#C59B38] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-[#96701D] cursor-pointer"
                   >
                     Continue <ArrowRight className="h-3.5 w-3.5" />
                   </button>
@@ -1045,7 +1072,7 @@ export function CeremonyBloomPlanner({
                   <button
                     type="button"
                     onClick={() => setStep(6)}
-                    className="inline-flex items-center gap-2 bg-[#C59B38] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-[#96701D] cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#C59B38] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-[#96701D] cursor-pointer"
                   >
                     Complete Brief <ArrowRight className="h-3.5 w-3.5" />
                   </button>
@@ -1088,7 +1115,7 @@ export function CeremonyBloomPlanner({
                     href={buildWhatsAppUrl(formattedBrief)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#C59B38] px-6 py-3 text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-[#96701D] transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#1FAF54] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white shadow-[0_10px_26px_rgba(31,175,84,0.3)] hover:bg-[#178A42] transition-colors"
                   >
                     <MessageCircle className="h-4 w-4" />
                     Send on WhatsApp
@@ -1096,7 +1123,7 @@ export function CeremonyBloomPlanner({
                   <button
                     type="button"
                     onClick={copyBrief}
-                    className="inline-flex items-center gap-1.5 border border-[rgba(197,155,56,0.45)] px-4 py-3 text-xs uppercase tracking-[0.1em] text-[#171410] hover:border-[#C59B38] hover:text-[#96701D] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(197,155,56,0.45)] px-4 py-3 text-xs uppercase tracking-[0.1em] text-[#171410] hover:border-[#C59B38] hover:text-[#96701D] cursor-pointer"
                   >
                     {copied ? (
                       <Check className="h-3.5 w-3.5 text-[#C59B38]" />

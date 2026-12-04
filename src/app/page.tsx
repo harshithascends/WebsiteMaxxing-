@@ -9,6 +9,9 @@ import { ServicesIndex } from '@/components/ServicesIndex';
 import { CeremonyBloomPlanner } from '@/components/CeremonyBloomPlanner';
 import { MinimalFooter } from '@/components/MinimalFooter';
 import { GrainAndCursor } from '@/components/GrainAndCursor';
+import { TrustBand } from '@/components/TrustBand';
+import { FaqSection } from '@/components/FaqSection';
+import { WhatsAppDock } from '@/components/WhatsAppDock';
 import type { CeremonyId } from '@/data/ashvas';
 
 export default function HomePage() {
@@ -44,15 +47,18 @@ export default function HomePage() {
 
       <main>
         <Hero ready={heroReady} onReplayIntro={handleReplayIntro} />
+        <TrustBand />
         <CompactWorkSection />
         <ServicesIndex onSelectForPlanner={handleSelectForPlanner} />
         <CeremonyBloomPlanner
           preselectedCeremony={preselectedCeremony}
           preselectNonce={preselectNonce}
         />
+        <FaqSection />
       </main>
 
       <MinimalFooter />
+      <WhatsAppDock />
     </>
   );
 }
