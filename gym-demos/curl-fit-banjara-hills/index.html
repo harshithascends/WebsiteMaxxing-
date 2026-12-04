@@ -1720,15 +1720,28 @@
           opened = true;
           return;
         }
-        if (document.body.classList.contains('hero-ready')) rideUp();
-        else {
+        // Ride only once the intro is done AND the lift is on screen (it sits below the fold on phones)
+        let heroReady = document.body.classList.contains('hero-ready'), liftSeen = false, rode = false;
+        const tryRide = () => { if (heroReady && liftSeen && !rode) { rode = true; rideUp(); } };
+        if ('IntersectionObserver' in window) {
+          const seen = new IntersectionObserver(entries => {
+            if (!entries.some(e => e.isIntersecting)) return;
+            liftSeen = true;
+            seen.disconnect();
+            tryRide();
+          }, { threshold: 0.45 });
+          seen.observe(lift.querySelector('.lift-frame'));
+        } else liftSeen = true;
+        if (!heroReady) {
           const mo = new MutationObserver(() => {
             if (!document.body.classList.contains('hero-ready')) return;
             mo.disconnect();
-            rideUp();
+            heroReady = true;
+            tryRide();
           });
           mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
         }
+        tryRide();
       })();
 
       /* --- 1. Sticky Header & Mobile Drawer --- */
