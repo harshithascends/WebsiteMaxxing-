@@ -403,129 +403,98 @@
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: center; gap: var(--s-6); }
     @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
 
-    /* ===== Hero curl animation =====
-       Tweak speed here. Travel uses transitions timed by these variables,
-       so changing them retimes the rep without editing keyframe stops.
-       --rep-up   concentric, ease-out (explosive)
-       --rep-hold pause at the top
-       --rep-down eccentric, ease-in-out (controlled)
-       Draw, breathe, shockwave, sparks, and the rep pop are keyframes. */
-    .curl-anim {
-      --rep-up: 0.9s;
-      --rep-hold: 0.25s;
-      --rep-down: 1.2s;
-      --rep-draw: 1s;
-      --rep-shock: 400ms;
-      --rep-sparks: 500ms;
-      --rep-pop: 280ms;
-      --curl-breathe: 3s;
-      --curl-angle: -150deg;
-      --curl-blue: #6FB8EA;
-      --elbow-x: 118px;
-      --elbow-y: 214px;
-      --hand-x: 118px;
-      --hand-y: 342px;
-      position: relative; display: grid; place-items: center; z-index: 3;
-      cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+    /* ===== Hero elevator: ride to the 5th-floor arena =====
+       Floor display counts G to 5, dings, then logo-etched steel doors open on
+       real zone photos. Zone buttons (and an idle auto-tour) ride between zones. */
+    .lift { position: relative; z-index: 3; width: 100%; max-width: 440px; justify-self: center; }
+    .lift-head {
+      display: flex; align-items: center; gap: 14px; width: max-content; max-width: 100%;
+      margin: 0 auto 14px; padding: 9px 18px; border-radius: 10px;
+      background: #050B15; border: 1px solid var(--line-strong);
+      box-shadow: inset 0 0 18px rgba(63,193,238,.06), 0 0 0 4px rgba(160,195,230,.05);
     }
-    .curl-anim::before {
-      content: ""; position: absolute; width: 82%; aspect-ratio: 1; border-radius: 50%;
-      background: radial-gradient(circle, rgba(111,184,234,.62) 0%, rgba(111,184,234,.22) 42%, transparent 70%);
-      filter: blur(22px); opacity: 0.25; pointer-events: none; z-index: 0;
-      animation: curlBreathe var(--curl-breathe) ease-in-out infinite;
+    .lift-arrow { width: 12px; height: 12px; color: var(--accent); opacity: .3; }
+    .lift.riding .lift-arrow { opacity: 1; animation: liftBlink .7s steps(2) infinite; }
+    .lift-floor {
+      min-width: 1.1ch; text-align: center; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800;
+      font-size: 40px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 12px rgba(63,193,238,.75);
     }
-    .curl-anim svg { position: relative; z-index: 1; width: min(100%, 400px); height: auto; overflow: visible; display: block; }
-    .curl-arm { fill: none; stroke: var(--curl-blue); stroke-width: 2.15; stroke-linecap: round; opacity: 0.55; }
-    .curl-forearm { transform-box: view-box; transform-origin: var(--elbow-x) var(--elbow-y); transform: rotate(0deg); will-change: transform; }
-    .curl-upright { transform-box: fill-box; transform-origin: center; transform: rotate(0deg); will-change: transform; }
-    .curl-hot { opacity: 0.25; pointer-events: none; }
-    .curl-db { fill: none; stroke: var(--curl-blue); stroke-linecap: round; }
-    .curl-plate { stroke-width: 8; }
-    .curl-plate-in { stroke-width: 5.5; }
-    .curl-bar { stroke-width: 3.4; }
-    .curl-elbow { fill: var(--curl-blue); opacity: 0; }
-    .curl-anim.is-drawing .curl-elbow { animation: curlElbowIn var(--rep-draw) ease forwards; }
-    .curl-draw { stroke-dasharray: 100; stroke-dashoffset: 100; }
-    .curl-anim.is-drawing .curl-draw {
-      animation: curlDraw calc(var(--rep-draw) * 0.72) ease forwards;
+    .lift-zone { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--text-dim); white-space: nowrap; }
+    .lift.ding .lift-head { animation: liftDing .8s ease; }
+    .lift-frame {
+      position: relative; aspect-ratio: 4 / 4.7; padding: 12px; border-radius: 16px;
+      background: linear-gradient(135deg, #5E6B7A 0%, #C9D3DD 22%, #7D8A99 45%, #E4EAF0 62%, #6B7887 82%, #AEB9C5 100%);
+      box-shadow: 0 34px 70px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.55);
     }
-    .curl-anim.is-drawing .curl-arm-fore { animation-delay: calc(var(--rep-draw) * 0.14); }
-    .curl-anim.is-drawing .curl-db .curl-draw { animation-delay: calc(var(--rep-draw) * 0.28); }
-    .curl-shock {
-      fill: none; stroke: var(--curl-blue); stroke-width: 1.6;
-      opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none;
+    .lift-car { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 8px; background: #050B15; isolation: isolate; }
+    .lift-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); }
+    .lift-shot.is-on { opacity: 1; }
+    .lift.is-open .lift-shot.is-on { transform: scale(1); transition: transform 1.8s var(--ease-out); }
+    .lift-car::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(5,10,19,0) 55%, rgba(5,10,19,.85) 100%);
     }
-    .curl-shock.burst { animation: curlShock var(--rep-shock) ease-out; }
-    .curl-shock.burst-big { animation: curlShockBig 520ms ease-out; }
-    .curl-sparks { transform-box: fill-box; transform-origin: center; pointer-events: none; }
-    .curl-sparks.burst-big { transform: scale(1.6); }
-    .spark { fill: var(--curl-blue); opacity: 0; transform-box: fill-box; transform-origin: center; }
-    .curl-sparks.burst .spark:nth-child(1) { animation: curlSpark1 var(--rep-sparks) ease-out; }
-    .curl-sparks.burst .spark:nth-child(2) { animation: curlSpark2 var(--rep-sparks) ease-out; }
-    .curl-sparks.burst .spark:nth-child(3) { animation: curlSpark3 var(--rep-sparks) ease-out; }
-    .curl-sparks.burst .spark:nth-child(4) { animation: curlSpark4 var(--rep-sparks) ease-out; }
-    .curl-sparks.burst .spark:nth-child(5) { animation: curlSpark5 var(--rep-sparks) ease-out; }
-    .curl-sparks.burst .spark:nth-child(6) { animation: curlSpark6 var(--rep-sparks) ease-out; }
-    .curl-reps {
-      position: absolute; top: 14%; left: 4%; z-index: 2;
-      padding: 6px 14px; border-radius: var(--pill);
-      border: 1px solid rgba(111,184,234,.45); background: rgba(11,12,14,.82); backdrop-filter: blur(6px);
-      font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim);
+    .lift-caption {
+      position: absolute; left: 18px; bottom: 16px; z-index: 2;
+      font-family: 'Anton', sans-serif; font-size: 28px; line-height: 1; text-transform: uppercase; color: #fff;
     }
-    .curl-reps strong {
-      display: inline-block; color: var(--curl-blue); font-family: 'Big Shoulders Display', sans-serif;
-      font-size: 22px; letter-spacing: 0; margin-right: 4px; font-variant-numeric: tabular-nums;
-      transform-origin: center;
+    .lift-caption small { display: block; margin-top: 6px; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; color: var(--accent); }
+    .lift-door {
+      position: absolute; top: 0; bottom: 0; width: 50%; z-index: 3; overflow: hidden;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, #9AA6B3 0%, #D6DDE4 18%, #8D99A6 50%, #C5CED7 82%, #7E8A97 100%);
+      transition: transform 1.1s var(--ease-inout);
     }
-    .curl-reps strong.pop { animation: curlPop var(--rep-pop) cubic-bezier(.2,.8,.2,1); }
-    .curl-reps strong.fade-in { animation: curlReset 360ms ease; }
-    .curl-reps.flash { animation: curlFlash var(--rep-shock) ease; }
-    .curl-anim.is-paused::before,
-    .curl-anim.is-paused .curl-draw { animation-play-state: paused; }
-    @keyframes curlDraw { to { stroke-dashoffset: 0; } }
-    @keyframes curlElbowIn { to { opacity: 1; } }
-    @keyframes curlBreathe {
-      0%, 100% { opacity: 0.25; transform: scale(0.96); }
-      50% { opacity: 0.45; transform: scale(1.05); }
+    .lift-door.left { left: 0; box-shadow: inset -1px 0 0 rgba(0,0,0,.4); }
+    .lift-door.right { right: 0; box-shadow: inset 1px 0 0 rgba(255,255,255,.45); }
+    .lift.is-open .lift-door.left { transform: translateX(-101%); }
+    .lift.is-open .lift-door.right { transform: translateX(101%); }
+    /* Logo etched across both doors: it splits as they open */
+    .lift-door img { position: absolute; top: 50%; width: 150%; max-width: none; transform: translateY(-50%); opacity: .5; filter: grayscale(1) brightness(.3) contrast(1.3); }
+    .lift-door.left img { left: 25%; }
+    .lift-door.right img { left: -75%; }
+    .lift-door::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.5) 50%, transparent 65%);
+      transform: translateX(-130%);
     }
-    @keyframes curlShock {
-      0% { opacity: 0.9; transform: scale(0.4); }
-      100% { opacity: 0; transform: scale(2.45); }
+    .lift.riding .lift-door::after { animation: liftSheen 1.6s ease-in-out infinite; }
+    .lift-panel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px; }
+    .lift-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim);
+      transition: color .3s ease;
     }
-    @keyframes curlShockBig {
-      0% { opacity: 1; transform: scale(0.45); }
-      100% { opacity: 0; transform: scale(3.35); }
+    .lift-btn::before {
+      content: ""; width: 40px; height: 40px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #E9EEF3, #7D8A99 70%);
+      box-shadow: inset 0 -2px 5px rgba(0,0,0,.35), 0 0 0 2px var(--bg), 0 0 0 3px rgba(160,195,230,.3);
+      transition: box-shadow .3s ease, background .3s ease;
     }
-    @keyframes curlSpark1 { 0% { opacity: 1; transform: translate(0,0) scale(1); } 100% { opacity: 0; transform: translate(-16px,-18px) scale(0.35); } }
-    @keyframes curlSpark2 { 0% { opacity: 1; transform: translate(0,0) scale(1); } 100% { opacity: 0; transform: translate(-14px,16px) scale(0.3); } }
-    @keyframes curlSpark3 { 0% { opacity: 1; transform: translate(0,0) scale(1); } 100% { opacity: 0; transform: translate(16px,-18px) scale(0.35); } }
-    @keyframes curlSpark4 { 0% { opacity: 1; transform: translate(0,0) scale(1); } 100% { opacity: 0; transform: translate(14px,16px) scale(0.3); } }
-    @keyframes curlSpark5 { 0% { opacity: 1; transform: translate(0,0) scale(1); } 100% { opacity: 0; transform: translate(-22px,-2px) scale(0.3); } }
-    @keyframes curlSpark6 { 0% { opacity: 1; transform: translate(0,0) scale(1); } 100% { opacity: 0; transform: translate(22px,-2px) scale(0.3); } }
-    @keyframes curlPop { 0% { transform: scale(1); } 42% { transform: scale(1.25); } 100% { transform: scale(1); } }
-    @keyframes curlReset { 0% { opacity: 0; transform: scale(0.8); } 55% { opacity: 1; transform: scale(1.25); } 100% { opacity: 1; transform: scale(1); } }
-    @keyframes curlFlash {
-      0% { border-color: rgba(111,184,234,.45); box-shadow: 0 0 0 rgba(111,184,234,0); }
-      32% { border-color: #6FB8EA; box-shadow: 0 0 16px rgba(111,184,234,.95); }
-      100% { border-color: rgba(111,184,234,.45); box-shadow: 0 0 0 rgba(111,184,234,0); }
+    .lift-btn:hover::before { box-shadow: inset 0 -2px 5px rgba(0,0,0,.35), 0 0 0 2px var(--bg), 0 0 0 3px rgba(63,193,238,.7); }
+    .lift-btn.is-on { color: var(--accent); }
+    .lift-btn.is-on::before {
+      background: radial-gradient(circle at 35% 30%, #D6F5FF, #3FC1EE 65%);
+      box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--accent), 0 0 20px rgba(63,193,238,.85);
     }
-    @media (max-width: 920px) {
-      .curl-anim { margin-top: var(--s-2); }
-      .curl-anim svg { width: min(70%, 260px); }
+    @keyframes liftBlink { 50% { opacity: .2; } }
+    @keyframes liftDing {
+      0%, 100% { border-color: var(--line-strong); }
+      30% { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(63,193,238,.3), 0 0 34px rgba(63,193,238,.55); }
     }
+    @keyframes liftSheen { to { transform: translateX(130%); } }
+    @media (max-width: 920px) { .lift { max-width: 380px; margin-top: var(--s-4); } }
     @media (max-width: 767px) {
-      .curl-anim { margin-top: var(--s-4); opacity: 0.8; justify-self: center; }
-      .curl-anim svg { width: min(52vw, 190px); }
-      .curl-reps { top: 8%; left: 0; }
+      .lift { max-width: min(88vw, 360px); }
+      .lift-floor { font-size: 32px; }
+      .lift-caption { font-size: 22px; }
+      .lift-btn::before { width: 34px; height: 34px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .curl-draw { animation: none; stroke-dashoffset: 0; }
-      .curl-forearm { transform: rotate(-150deg); }
-      .curl-upright { transform: rotate(150deg); }
-      .curl-hot { opacity: 0.9; }
-      .curl-elbow { opacity: 1; animation: none; }
-      .curl-anim::before { animation: none; opacity: 0.45; }
-      .curl-shock, .spark, .curl-reps strong { animation: none; }
+      .lift-door, .lift.is-open .lift-shot.is-on { transition: none; }
+      .lift.riding .lift-arrow, .lift.riding .lift-door::after, .lift.ding .lift-head { animation: none; }
     }
     .hero-title {
       font-size: clamp(56px, 9.2vw, 150px); line-height: 0.9; letter-spacing: -0.01em;
@@ -1043,49 +1012,30 @@
             </a>
           </div>
 
-          <!-- Hero curl animation -->
-          <div class="curl-anim" id="curl-anim">
-            <svg viewBox="0 0 320 440" fill="none" aria-hidden="true">
-              <defs>
-                <filter id="curlNeon" x="-70%" y="-70%" width="240%" height="240%" color-interpolation-filters="sRGB">
-                  <feGaussianBlur stdDeviation="3.2" result="blur"/>
-                  <feMerge>
-                    <feMergeNode in="blur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                  </feMerge>
-                </filter>
-                <radialGradient id="curlBloom" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#6FB8EA" stop-opacity="0.95"/>
-                  <stop offset="50%" stop-color="#6FB8EA" stop-opacity="0.28"/>
-                  <stop offset="100%" stop-color="#6FB8EA" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-              <line class="curl-arm curl-arm-upper curl-draw" pathLength="100" x1="118" y1="78" x2="118" y2="214"/>
-              <g class="curl-forearm">
-                <line class="curl-arm curl-arm-fore curl-draw" pathLength="100" x1="118" y1="214" x2="118" y2="342"/>
-                <g class="curl-upright">
-                  <circle class="curl-hot" cx="118" cy="342" r="48" fill="url(#curlBloom)"/>
-                  <g class="curl-db" filter="url(#curlNeon)">
-                    <line class="curl-plate curl-draw" pathLength="100" x1="58" y1="312" x2="58" y2="372"/>
-                    <line class="curl-plate curl-plate-in curl-draw" pathLength="100" x1="74" y1="322" x2="74" y2="362"/>
-                    <line class="curl-bar curl-draw curl-draw-last" pathLength="100" x1="80" y1="342" x2="156" y2="342"/>
-                    <line class="curl-plate curl-plate-in curl-draw" pathLength="100" x1="162" y1="322" x2="162" y2="362"/>
-                    <line class="curl-plate curl-draw" pathLength="100" x1="178" y1="312" x2="178" y2="372"/>
-                  </g>
-                  <circle class="curl-shock" cx="118" cy="342" r="20"/>
-                  <g class="curl-sparks">
-                    <circle class="spark" cx="58" cy="312" r="1.8"/>
-                    <circle class="spark" cx="58" cy="372" r="1.6"/>
-                    <circle class="spark" cx="178" cy="312" r="1.8"/>
-                    <circle class="spark" cx="178" cy="372" r="1.6"/>
-                    <circle class="spark" cx="46" cy="342" r="1.5"/>
-                    <circle class="spark" cx="190" cy="342" r="1.5"/>
-                  </g>
-                </g>
-              </g>
-              <circle class="curl-elbow" cx="118" cy="214" r="3.4"/>
-            </svg>
-            <div class="curl-reps" aria-hidden="true"><strong id="curl-reps">0</strong> Reps</div>
+          <!-- Hero elevator: ride to the 5th-floor arena -->
+          <div class="lift" id="lift">
+            <div class="lift-head" aria-live="polite">
+              <svg class="lift-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11 9H1z" fill="currentColor"/></svg>
+              <span class="lift-floor" id="lift-floor">G</span>
+              <span class="lift-zone" id="lift-zone">Road No. 4 · Lobby</span>
+            </div>
+            <div class="lift-frame">
+              <div class="lift-car">
+                <img class="lift-shot is-on" src="assets/curlfit-strength.jpg" alt="Curl Fit strength zone, Banjara Hills">
+                <img class="lift-shot" src="assets/curlfit-cardio.jpg" alt="Curl Fit cardio deck" loading="lazy">
+                <img class="lift-shot" src="assets/curlfit-turf.jpg" alt="Curl Fit turf area" loading="lazy">
+                <img class="lift-shot" src="assets/curlfit-rack.jpg" alt="Curl Fit squat racks" loading="lazy">
+                <p class="lift-caption" id="lift-caption">Strength zone<small>5th floor · The Arena</small></p>
+                <div class="lift-door left" aria-hidden="true"><img src="assets/curlfit-logo.png" alt=""></div>
+                <div class="lift-door right" aria-hidden="true"><img src="assets/curlfit-logo.png" alt=""></div>
+              </div>
+            </div>
+            <div class="lift-panel" role="group" aria-label="Ride to a zone">
+              <button type="button" class="lift-btn is-on" data-label="Strength zone" aria-pressed="true">Strength</button>
+              <button type="button" class="lift-btn" data-label="Cardio deck" aria-pressed="false">Cardio</button>
+              <button type="button" class="lift-btn" data-label="Turf" aria-pressed="false">Turf</button>
+              <button type="button" class="lift-btn" data-label="Squat racks" aria-pressed="false">Racks</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1688,245 +1638,94 @@
         timers.push(setTimeout(endIntro, 1750));
       }
 
-      /* ===== Hero curl animation ===== */
-      (function initCurl() {
-        const root = document.getElementById('curl-anim');
-        const repEl = document.getElementById('curl-reps');
-        const pill = root ? root.querySelector('.curl-reps') : null;
-        const forearm = root ? root.querySelector('.curl-forearm') : null;
-        const upright = root ? root.querySelector('.curl-upright') : null;
-        const glow = root ? root.querySelector('.curl-hot') : null;
-        const shock = root ? root.querySelector('.curl-shock') : null;
-        const sparks = root ? root.querySelector('.curl-sparks') : null;
-        if (!root || !repEl || !forearm || !upright || !glow) return;
+      /* ===== Hero elevator ===== */
+      (function initLift() {
+        const lift = document.getElementById('lift');
+        if (!lift) return;
+        const floorEl = document.getElementById('lift-floor');
+        const zoneEl = document.getElementById('lift-zone');
+        const caption = document.getElementById('lift-caption');
+        const shots = [...lift.querySelectorAll('.lift-shot')];
+        const btns = [...lift.querySelectorAll('.lift-btn')];
+        const FLOORS = ['G', '1', '2', '3', '4', '5'];
+        const TOUR_MS = 5200, IDLE_AFTER_TAP_MS = 10000;
+        let cur = 0, opened = false, busy = false, inView = true, lastTap = 0, tour = 0;
+        const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
 
-        if (reduce) {
-          root.classList.add('is-reduced');
-          repEl.textContent = '12';
-          return;
+        function show(i) {
+          shots.forEach((el, k) => el.classList.toggle('is-on', k === i));
+          btns.forEach((b, k) => {
+            b.classList.toggle('is-on', k === i);
+            b.setAttribute('aria-pressed', String(k === i));
+          });
+          const label = btns[i].dataset.label;
+          caption.innerHTML = `${label}<small>5th floor · The Arena</small>`;
+          zoneEl.textContent = `5th floor · ${label}`;
+          cur = i;
         }
 
-        const EASE_UP = 'cubic-bezier(0.16, 0.84, 0.32, 1)';
-        const EASE_DOWN = 'cubic-bezier(0.45, 0.05, 0.55, 1)';
-        const readTime = (name, fallback) => {
-          const raw = getComputedStyle(root).getPropertyValue(name).trim();
-          const n = parseFloat(raw);
-          if (!Number.isFinite(n)) return fallback;
-          return raw.endsWith('ms') ? n : n * 1000;
-        };
-        const curlAngle = () => {
-          const n = parseFloat(getComputedStyle(root).getPropertyValue('--curl-angle'));
-          return Number.isFinite(n) ? n : -150;
-        };
-        const armNow = () => {
-          const t = getComputedStyle(forearm).transform;
-          if (!t || t === 'none') return 0;
-          const m = new DOMMatrix(t);
-          return Math.atan2(m.b, m.a) * 180 / Math.PI;
-        };
-
-        let reps = 0;
-        let live = false;
-        let held = false;
-        let onScreen = true;
-        let tabOn = !document.hidden;
-        let phase = 'idle';
-        let phaseStart = 0;
-        let phaseDur = 0;
-        let timer = null;
-        let boostCycle = false;
-        let boostingNow = false;
-        let started = false;
-
-        function speeds() {
-          const s = boostCycle ? 1.5 : 1;
-          return {
-            up: readTime('--rep-up', 900) / s,
-            hold: readTime('--rep-hold', 250) / s,
-            down: readTime('--rep-down', 1200) / s
-          };
+        function ding() {
+          lift.classList.remove('ding');
+          void lift.offsetWidth;
+          lift.classList.add('ding');
         }
 
-        function playTo(ms, ease, armAngle, glowTo, done) {
-          const startArm = armNow();
-          const startGlow = parseFloat(getComputedStyle(glow).opacity);
-          forearm.style.transition = 'none';
-          upright.style.transition = 'none';
-          glow.style.transition = 'none';
-          forearm.style.transform = `rotate(${startArm}deg)`;
-          upright.style.transform = `rotate(${-startArm}deg)`;
-          glow.style.opacity = String(Number.isFinite(startGlow) ? startGlow : 0.25);
-          void forearm.getBoundingClientRect();
-          forearm.style.transition = `transform ${ms}ms ${ease}`;
-          upright.style.transition = `transform ${ms}ms ${ease}`;
-          glow.style.transition = `opacity ${ms}ms ${ease}`;
-          forearm.style.transform = `rotate(${armAngle}deg)`;
-          upright.style.transform = `rotate(${-armAngle}deg)`;
-          glow.style.opacity = String(glowTo);
-          phaseStart = performance.now();
-          phaseDur = ms;
-          clearTimeout(timer);
-          timer = setTimeout(done, ms);
-        }
-
-        function bump() {
-          const wrap = reps >= 12;
-          reps = wrap ? 1 : reps + 1;
-          repEl.textContent = String(reps);
-          repEl.classList.remove('pop', 'fade-in');
-          pill.classList.remove('flash');
-          void repEl.offsetWidth;
-          repEl.classList.add(wrap ? 'fade-in' : 'pop');
-          pill.classList.add('flash');
-        }
-
-        function burst(big) {
-          shock.classList.remove('burst', 'burst-big');
-          sparks.classList.remove('burst', 'burst-big');
-          void shock.offsetWidth;
-          sparks.classList.add('burst');
-          if (big) {
-            sparks.classList.add('burst-big');
-            shock.classList.add('burst-big');
-          } else shock.classList.add('burst');
-        }
-
-        function goDown() {
-          if (!live || held) return;
-          phase = 'down';
-          const ms = speeds().down;
-          playTo(ms, EASE_DOWN, 0, 0.25, finishDown);
-        }
-
-        function hitTop() {
-          if (!live || held) return;
-          phase = 'hold';
-          bump();
-          burst(boostingNow);
-          const ms = speeds().hold;
-          phaseStart = performance.now();
-          phaseDur = ms;
-          clearTimeout(timer);
-          timer = setTimeout(goDown, ms);
-        }
-
-        function finishDown() {
-          if (boostingNow) {
-            boostCycle = false;
-            boostingNow = false;
-            root.classList.remove('is-boost');
+        async function rideUp() {
+          lift.classList.add('riding');
+          for (const f of FLOORS) {
+            floorEl.textContent = f;
+            await wait(f === 'G' ? 500 : 380);
           }
-          goUp();
+          lift.classList.remove('riding');
+          zoneEl.textContent = '5th floor · The Arena';
+          ding();
+          await wait(260);
+          lift.classList.add('is-open');
+          opened = true;
+          await wait(1200);
+          zoneEl.textContent = `5th floor · ${btns[cur].dataset.label}`;
+          tour = setInterval(() => {
+            if (!inView || document.hidden || busy) return;
+            if (Date.now() - lastTap < IDLE_AFTER_TAP_MS) return;
+            go((cur + 1) % btns.length);
+          }, TOUR_MS);
         }
 
-        function goUp() {
-          if (!live || held) return;
-          boostingNow = boostCycle;
-          if (boostingNow) root.classList.add('is-boost');
-          phase = 'up';
-          const ms = speeds().up;
-          playTo(ms, EASE_UP, curlAngle(), 1, hitTop);
+        async function go(i) {
+          if (!opened || busy || i === cur) return;
+          busy = true;
+          lift.classList.remove('is-open');
+          lift.classList.add('riding');
+          await wait(1100);
+          show(i);
+          lift.classList.remove('riding');
+          ding();
+          await wait(220);
+          lift.classList.add('is-open');
+          await wait(900);
+          busy = false;
         }
 
-        function pause() {
-          if (!live || held) return;
-          held = true;
-          clearTimeout(timer);
-          const left = Math.max(0, phaseDur - (performance.now() - phaseStart));
-          phaseDur = left;
-          const angle = armNow();
-          const op = getComputedStyle(glow).opacity;
-          forearm.style.transition = 'none';
-          upright.style.transition = 'none';
-          glow.style.transition = 'none';
-          forearm.style.transform = `rotate(${angle}deg)`;
-          upright.style.transform = `rotate(${-angle}deg)`;
-          glow.style.opacity = op;
-        }
-
-        function resume() {
-          if (!live || !held) return;
-          held = false;
-          const left = Math.max(16, phaseDur);
-          if (phase === 'up') playTo(left, EASE_UP, curlAngle(), 1, hitTop);
-          else if (phase === 'down') playTo(left, EASE_DOWN, 0, 0.25, finishDown);
-          else if (phase === 'hold') {
-            phaseStart = performance.now();
-            phaseDur = left;
-            timer = setTimeout(goDown, left);
-          } else goUp();
-        }
-
-        function sync() {
-          const run = onScreen && tabOn;
-          root.classList.toggle('is-paused', !run);
-          if (!live) return;
-          if (run && held) resume();
-          else if (!run && !held) pause();
-        }
-
-        function requestBoost() {
-          if (!live || boostCycle) return;
-          boostCycle = true;
-          root.classList.add('is-boost');
-          if (held) return;
-          if (phase === 'up' || phase === 'hold') {
-            boostingNow = true;
-            clearTimeout(timer);
-            const left = Math.max(40, (phaseDur - (performance.now() - phaseStart)) / 1.5);
-            if (phase === 'up') playTo(left, EASE_UP, curlAngle(), 1, hitTop);
-            else {
-              phaseStart = performance.now();
-              phaseDur = left;
-              timer = setTimeout(goDown, left);
-            }
-          }
-        }
-
-        function startLoop() {
-          if (started) return;
-          started = true;
-          live = true;
-          root.classList.add('is-live');
-          if (onScreen && tabOn) goUp();
-          else { held = true; phase = 'idle'; }
-        }
-
-        function beginDraw() {
-          root.classList.add('is-drawing');
-          const last = root.querySelector('.curl-draw-last');
-          const drawMs = readTime('--rep-draw', 1000);
-          if (last) last.addEventListener('animationend', startLoop, { once: true });
-          const fallback = () => {
-            if (started) return;
-            if (root.classList.contains('is-paused')) { setTimeout(fallback, 200); return; }
-            startLoop();
-          };
-          setTimeout(fallback, drawMs + 160);
-        }
-
-        root.addEventListener('pointerenter', requestBoost);
-        root.addEventListener('pointerdown', requestBoost);
+        btns.forEach((b, k) => b.addEventListener('click', () => { lastTap = Date.now(); go(k); }));
 
         const hero = document.getElementById('hero');
         if (hero && 'IntersectionObserver' in window) {
-          const io = new IntersectionObserver((entries) => {
-            onScreen = entries.some(e => e.isIntersecting);
-            sync();
-          }, { threshold: 0.12 });
-          io.observe(hero);
+          new IntersectionObserver(entries => { inView = entries.some(e => e.isIntersecting); }, { threshold: 0.15 }).observe(hero);
         }
-        document.addEventListener('visibilitychange', () => {
-          tabOn = !document.hidden;
-          sync();
-        });
 
-        if (document.body.classList.contains('hero-ready')) beginDraw();
+        if (reduce) {
+          floorEl.textContent = '5';
+          show(0);
+          lift.classList.add('is-open');
+          opened = true;
+          return;
+        }
+        if (document.body.classList.contains('hero-ready')) rideUp();
         else {
           const mo = new MutationObserver(() => {
             if (!document.body.classList.contains('hero-ready')) return;
             mo.disconnect();
-            beginDraw();
+            rideUp();
           });
           mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
         }
