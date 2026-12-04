@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@800&family=Inter:wght@400;600;700&family=Noto+Sans+Telugu:wght@500&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@800&family=Inter:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -513,7 +513,6 @@
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); display: inline-block; }
     .dot.closed { background: var(--closed); }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
-    .hero-te { margin-top: var(--s-2); font-family: 'Noto Sans Telugu', 'Inter', sans-serif; font-size: clamp(15px, 1.2vw, 17px); font-weight: 500; color: var(--accent); }
     .chip-trust { color: var(--text-dim); }
     .hero-more {
       display: inline-flex; align-items: center; gap: 8px; margin-top: var(--s-5);
@@ -931,22 +930,21 @@
       #intro.shutter-up { opacity: 0; }
       .reveal-line > span { transform: none; }
     }
-    /* ===== Theme: chalk & ink poster =====
-       Flat and matte, no glass: chalk paper, ink type, thick borders, hard offset shadows,
-       one flat cyan accent. Dark zones (header, footer, intro, pass card, chat, lightbox)
-       re-declare the dark tokens so the white-and-cyan logo stays readable. */
+    /* ===== Theme: Pure White, Black & Blue Poster =====
+       Zero warm/beige tones: crisp pure white & ice-blue surfaces, jet black ink & borders,
+       hard offset shadows, and Curl Fit electric blue accents. */
     :root {
-      --bg: #ECE8E1; --bg-raised: #F8F6F1; --bg-sunken: #E2DDD3;
-      --line: rgba(20,20,20,.14); --line-strong: #141414;
-      --text: #141414; --text-dim: #4D4A45; --text-faint: #7B776F;
+      --bg: #FFFFFF; --bg-raised: #F5F9FD; --bg-sunken: #EBF3FA;
+      --line: rgba(9,13,20,.14); --line-strong: #090D14;
+      --text: #090D14; --text-dim: #334155; --text-faint: #64748B;
       --accent: #0B84C6; --on-accent: #FFFFFF;
-      --ink: #141414; --cyan-bright: #3FC1EE;
-      --radius: 0px; --shadow-hard: 5px 5px 0 #141414;
+      --ink: #090D14; --cyan-bright: #3FC1EE;
+      --radius: 0px; --shadow-hard: 5px 5px 0 #090D14;
     }
     .hdr, footer, #intro, .pass-face, .wa-card, .lightbox {
-      --bg: #141414; --bg-raised: #1E1E1E; --bg-sunken: #0F0F0F;
-      --line: rgba(255,255,255,.12); --line-strong: rgba(255,255,255,.3);
-      --text: #F2EFE9; --text-dim: #BDB8B0; --text-faint: #8C877F;
+      --bg: #090D14; --bg-raised: #111824; --bg-sunken: #05080D;
+      --line: rgba(255,255,255,.14); --line-strong: rgba(255,255,255,.32);
+      --text: #FFFFFF; --text-dim: #B8C7D9; --text-faint: #7A8EA6;
       --accent: #3FC1EE; --on-accent: #04131C;
     }
     *, *::before, *::after { text-shadow: none !important; }
@@ -955,80 +953,78 @@
     .logo-aura, .logo-aura:hover, .brand:hover .logo-aura, .intro-logo-wrap img { filter: none; }
     .hero::before { background: none; }
 
-    /* Header: solid ink bar, square nav */
+    /* Header: solid jet-black bar, blue underline */
     .hdr, .hdr.stuck { background: var(--ink); backdrop-filter: none; border-bottom: 3px solid var(--cyan-bright); }
     .nav, .nav a, .nav-pill { border-radius: 0; }
-    .nav { background: transparent; border-color: rgba(255,255,255,.18); }
+    .nav { background: transparent; border-color: rgba(255,255,255,.2); }
     .nav-pill { background: var(--cyan-bright); border-color: var(--cyan-bright); box-shadow: none; }
     .nav a.active { color: var(--ink); }
-    .menu-btn { color: #F2EFE9; border-color: rgba(255,255,255,.3); }
+    .menu-btn { color: #FFFFFF; border-color: rgba(255,255,255,.32); }
 
     /* Cards and controls */
     .surface { background: var(--bg-raised); border: 2px solid var(--ink); box-shadow: var(--shadow-hard); }
-    .surface:hover { border-color: var(--ink); }
+    .surface:hover { border-color: var(--accent); box-shadow: 5px 5px 0 var(--accent); }
     .btn { border-radius: 0; }
     .btn-accent, .btn-wa, .btn-outline, .btn-dark { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
-    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
     .btn-accent:hover, .btn-wa:hover { filter: none; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-    .btn-outline { background: var(--bg-raised); color: var(--ink); }
-    .hdr .btn-accent { border-color: var(--cyan-bright); box-shadow: none; }
-    .chip { background: var(--bg-raised); border: 1.5px solid var(--ink); border-radius: 0; }
-    .goal-pill, .live-pill { border-radius: 0; border-color: var(--ink); }
-    .goal-pill:hover { box-shadow: 3px 3px 0 var(--ink); }
-    .field input, .field select { background: #fff; border: 2px solid var(--ink); }
+    .btn-outline { background: #FFFFFF; color: var(--ink); }
+    .hdr .btn-accent { background: var(--cyan-bright); color: var(--ink); border-color: var(--cyan-bright); box-shadow: none; }
+    .chip { background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: 0; }
+    .goal-pill, .live-pill { border-radius: 0; border-color: var(--ink); background: #FFFFFF; }
+    .goal-pill:hover { box-shadow: 3px 3px 0 var(--accent); border-color: var(--accent); }
+    .field input, .field select { background: #FFFFFF; border: 2px solid var(--ink); color: var(--ink); }
     .chalk-sep { height: 3px; background: var(--ink); }
 
     /* Sections */
-    .numbers { background: var(--ink); border-block: 0; }
-    .numbers .num-val { color: #F2EFE9; }
+    .numbers { background: var(--ink); border-block: 3px solid var(--cyan-bright); }
+    .numbers .num-val { color: #FFFFFF; }
     .numbers .num-val em { color: var(--cyan-bright); }
-    .numbers .num-lbl { color: #BDB8B0; }
-    .numbers .num-src { color: #8C877F; }
-    .numbers .num-item { border-color: rgba(255,255,255,.14); }
-    .plan-plate[aria-pressed="true"] { background: #D7EEF9; border-color: var(--ink); }
-    .mini-bar-viz { background: #fff; border: 2px solid var(--ink); }
+    .numbers .num-lbl { color: #B8C7D9; }
+    .numbers .num-src { color: #7A8EA6; }
+    .numbers .num-item { border-color: rgba(255,255,255,.16); }
+    .plan-plate[aria-pressed="true"] { background: #DFF1FC; border-color: var(--accent); box-shadow: 5px 5px 0 var(--accent); }
+    .mini-bar-viz { background: #FFFFFF; border: 2px solid var(--ink); }
     .time-table th, .time-table td { border-bottom: 1.5px solid var(--line); }
-    .time-table tr.is-today { background: #D7EEF9; }
+    .time-table tr.is-today { background: #DFF1FC; }
     .gal-item { border: 2px solid var(--ink); }
-    .gal-item:hover { border-color: var(--ink); box-shadow: var(--shadow-hard); }
-    .gal-cap { color: #fff; }
+    .gal-item:hover { border-color: var(--accent); box-shadow: 5px 5px 0 var(--accent); }
+    .gal-cap { color: #FFFFFF; }
     .gal-cap span:last-child { color: var(--cyan-bright); }
     .map-frame { border: 2px solid var(--ink); }
     .map-frame iframe { filter: grayscale(.7) contrast(1.05); }
-    .closing { background: var(--accent); color: #fff; border-block: 3px solid var(--ink); }
-    .closing h2, .closing .hit { color: #fff; }
-    .closing .btn-dark { background: var(--ink); color: #fff; }
-    .closing .resting-bar span { background: #fff; }
-    .mob-bar { background: var(--bg-raised); border-top: 2px solid var(--ink); }
+    .closing { background: var(--accent); color: #FFFFFF; border-block: 3px solid var(--ink); }
+    .closing h2, .closing .hit { color: #FFFFFF; }
+    .closing .btn-dark { background: var(--ink); color: #FFFFFF; }
+    .closing .resting-bar span { background: #FFFFFF; }
+    .mob-bar { background: #FFFFFF; border-top: 2px solid var(--ink); }
     .wa-fab { animation: none; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
-    .wa-card { border-radius: 0; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
-    .wa-row.user .wa-bubble { background: var(--cyan-bright); box-shadow: none; }
-    .wa-card { background: #141414; }
-    .wa-head { background: #1E1E1E; border-bottom: 3px solid var(--cyan-bright); }
-    .wa-avatar::after { border-color: #1E1E1E; }
-    .wa-stream { background: #141414; }
-    .wa-row.bot .wa-bubble { background: #232323; border-radius: 0; }
-    .wa-row.user .wa-bubble { border-radius: 0; }
-    .wa-chips { background: #1A1A1A; }
+    .wa-card { border-radius: 0; border: 2px solid var(--cyan-bright); box-shadow: 8px 8px 0 var(--ink); background: #090D14; }
+    .wa-head { background: #111824; border-bottom: 3px solid var(--cyan-bright); }
+    .wa-avatar::after { border-color: #111824; }
+    .wa-stream { background: #090D14; }
+    .wa-row.bot .wa-bubble { background: #141E2E; color: #FFFFFF; border-radius: 0; }
+    .wa-row.user .wa-bubble { background: var(--cyan-bright); color: var(--ink); box-shadow: none; border-radius: 0; }
+    .wa-chips { background: #0D1420; }
     .wa-chip { border-radius: 0; }
-    .wa-input-bar { background: #101010; }
-    .wa-input-bar input { background: #1E1E1E; border-radius: 0; }
+    .wa-input-bar { background: #070A10; }
+    .wa-input-bar input { background: #111824; border-radius: 0; color: #FFFFFF; }
 
-    /* Hero elevator, matte version */
+    /* Hero elevator: White, Black & Blue */
     .lift-head { background: var(--ink); border: 2px solid var(--ink); border-radius: 0; box-shadow: 4px 4px 0 var(--accent); }
     .lift-floor { color: var(--cyan-bright); }
-    .lift-zone { color: #BDB8B0; }
+    .lift-zone { color: #B8C7D9; }
     .lift.ding .lift-head { animation: liftDingFlat .8s ease; }
     @keyframes liftDingFlat { 30% { box-shadow: 4px 4px 0 var(--cyan-bright); border-color: var(--cyan-bright); } }
     .lift-frame { background: var(--ink); padding: 10px; border-radius: 0; box-shadow: 10px 10px 0 var(--accent); }
     .lift-car { border-radius: 0; }
-    .lift-door { background: #C3C6C9; }
+    .lift-door { background: #DCE6F0; }
     .lift-door.left { box-shadow: inset -2px 0 0 var(--ink); }
     .lift-door.right { box-shadow: none; }
-    .lift-door img { opacity: .55; filter: grayscale(1) brightness(.2); }
+    .lift-door img { opacity: .6; filter: grayscale(1) brightness(.12); }
     .lift-btn { color: var(--text-dim); }
-    .lift-btn::before { background: var(--bg-raised); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
-    .lift-btn:hover::before { box-shadow: 3px 3px 0 var(--accent); }
+    .lift-btn::before { background: #FFFFFF; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+    .lift-btn:hover::before { box-shadow: 3px 3px 0 var(--accent); border-color: var(--accent); }
     .lift-btn.is-on { color: var(--accent); }
     .lift-btn.is-on::before { background: var(--accent); box-shadow: 3px 3px 0 var(--ink); }
   </style>
@@ -1093,7 +1089,6 @@
               <span class="reveal-line"><span class="hit">Earned.</span></span>
             </h1>
             <p class="hero-plain">The biggest fitness arena in Banjara Hills, Hyderabad — strength training, cardio &amp; personal training on Road No. 4.</p>
-            <p class="hero-te" lang="te">బంజారా హిల్స్‌లో అతిపెద్ద ఫిట్‌నెస్ అరీనా. ఈ రోజే ట్రయల్ బుక్ చేయండి.</p>
             <div class="chips">
               <span class="chip" id="hero-status"><span class="dot"></span> <span>Checking IST hours…</span></span>
               <span class="chip chip-trust">5th-floor arena · Road No. 4</span>
@@ -1384,11 +1379,11 @@
             </div>
             <div class="gauge-wrap">
               <svg class="gauge-svg" viewBox="0 0 240 135" aria-hidden="true">
-                <path d="M 24 120 A 96 96 0 0 1 216 120" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14" stroke-linecap="butt"/>
-                <path d="M 24 120 A 96 96 0 0 1 216 120" fill="none" stroke="#3FC1EE" stroke-width="14" stroke-dasharray="100 310" stroke-dashoffset="-70" opacity="0.65"/>
+                <path d="M 24 120 A 96 96 0 0 1 216 120" fill="none" stroke="rgba(9,13,20,.14)" stroke-width="14" stroke-linecap="butt"/>
+                <path d="M 24 120 A 96 96 0 0 1 216 120" fill="none" stroke="#0B84C6" stroke-width="14" stroke-dasharray="100 310" stroke-dashoffset="-70"/>
                 <g id="bmi-needle" style="transform:rotate(0deg)">
-                  <line x1="120" y1="120" x2="120" y2="34" stroke="#EEF2F6" stroke-width="3" stroke-linecap="round"/>
-                  <circle cx="120" cy="120" r="7" fill="#3FC1EE"/>
+                  <line x1="120" y1="120" x2="120" y2="34" stroke="#090D14" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="120" cy="120" r="7" fill="#0B84C6"/>
                 </g>
               </svg>
               <div class="bmi-readout" id="bmi-num">24.3</div>
