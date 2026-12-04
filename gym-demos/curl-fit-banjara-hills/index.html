@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@800&family=Inter:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@800&family=Inter:wght@400;600;700&family=Noto+Sans+Telugu:wght@500&family=Permanent+Marker&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -541,6 +541,17 @@
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); display: inline-block; }
     .dot.closed { background: var(--closed); }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+    .hero-te { margin-top: var(--s-2); font-family: 'Noto Sans Telugu', 'Inter', sans-serif; font-size: clamp(15px, 1.2vw, 17px); font-weight: 500; color: var(--accent); }
+    .chip-trust { color: var(--text-dim); }
+    .hero-more {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: var(--s-5);
+      font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--text-dim); text-decoration: none; transition: color .2s ease;
+    }
+    .hero-more:hover { color: var(--accent); }
+    .hero-more svg { animation: heroNudge 1.8s ease-in-out infinite; }
+    @keyframes heroNudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+    @media (prefers-reduced-motion: reduce) { .hero-more svg { animation: none; } }
     @media (max-width: 920px) { .hero-ctas { display: none; } }
     /* Blue & White hairline divider */
     .chalk-sep {
@@ -1010,8 +1021,11 @@
               <span class="reveal-line"><span class="hit">Earned.</span></span>
             </h1>
             <p class="hero-plain">The biggest fitness arena in Banjara Hills, Hyderabad — strength training, cardio &amp; personal training on Road No. 4.</p>
+            <p class="hero-te" lang="te">బంజారా హిల్స్‌లో అతిపెద్ద ఫిట్‌నెస్ అరీనా. ఈ రోజే ట్రయల్ బుక్ చేయండి.</p>
             <div class="chips">
               <span class="chip" id="hero-status"><span class="dot"></span> <span>Checking IST hours…</span></span>
+              <span class="chip chip-trust">5th-floor arena · Road No. 4</span>
+              <span class="chip chip-trust">Trainers praised on Magicpin</span>
             </div>
             <div class="hero-ctas">
               <a class="btn btn-accent magnetic" href="https://wa.me/917799000815?text=Hi%20Curl%20Fit%20Gym%20Banjara%20Hills%2C%20I%27d%20like%20to%20book%20a%20trial%20visit." target="_blank" rel="noopener">Book a trial visit</a>
@@ -1020,6 +1034,10 @@
                 <span>WhatsApp us</span>
               </a>
             </div>
+            <a class="hero-more" href="#reviews">
+              <span>See the arena</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
           </div>
 
           <!-- Hero curl animation -->
